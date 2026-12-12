@@ -96,14 +96,17 @@
     .repay-button:disabled { opacity: .45; cursor: not-allowed; }
 
     .system-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .system-card { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; min-height: 82px; padding: 9px; border: 2px solid #abb2aa; border-radius: 13px; background: #fffdf6; color: #27333b; text-align: left; }
+    .system-card { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; min-height: 94px; padding: 9px; border: 2px solid #abb2aa; border-radius: 13px; background: #fffdf6; color: #27333b; text-align: left; }
     .system-card.is-buyable { cursor: pointer; }
     .system-card.is-owned { border-color: #77a65e; background: #eff7df; }
+    .system-card.is-unaffordable { border-color: #cf756c; background: #fff0ec; }
     .system-card-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 2px solid #505a59; border-radius: 11px; background: #e7e2d5; font-size: 20px; }
+    .system-card > span:last-child { display: block; min-width: 0; }
     .system-card strong { display: block; font-size: 10px; font-weight: 950; }
     .system-card p { margin: 3px 0 5px; color: #66737a; font-size: 8px; line-height: 1.25; }
     .system-card-price { color: #387c41; font-size: 9px; font-weight: 950; }
-    .skill-track { height: 5px; margin-top: 6px; overflow: hidden; border-radius: 99px; background: #d4d8cf; }
+    .system-card.is-unaffordable .system-card-price { color: #b34038; }
+    .skill-track { display: block; width: 100%; height: 7px; margin-top: 8px; overflow: hidden; border-radius: 99px; background: #d4d8cf; }
     .skill-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #65b85e, #c8e84c); }
     .gear-card { grid-template-columns: 42px minmax(0, 1fr); }
     .gear-level { display: flex; gap: 3px; margin-top: 5px; }
@@ -347,6 +350,7 @@
       let lastTick = performance.now();
       let saveTimer = 0;
       let lastPop = 0;
+      let earnedSincePop = 0;
       let commentTimer = 0;
       let emoteTimer = 0;
       let commentCount = 0;
@@ -474,7 +478,8 @@
       function renderHomeUpgrades() {
         $("home-upgrades").innerHTML = homeUpgrades.map((item) => {
           const owned = state.home.includes(item.id);
-          return `<button class="system-card ${owned ? "is-owned" : "is-buyable"}" type="button" data-home="${item.id}" ${owned || state.money < item.cost ? "disabled" : ""}>
+          const unaffordable = !owned && state.money < item.cost;
+          return `<button class="system-card ${owned ? "is-owned" : "is-buyable"} ${unaffordable ? "is-unaffordable" : ""}" type="button" data-home="${item.id}" ${owned || unaffordable ? "disabled" : ""}>
             <span class="system-card-icon">${item.icon}</span>
             <span><strong>${item.name}</strong><p>${item.description}</p><span class="system-card-price">${owned ? "УСТАНОВЛЕНО" : `${fmt(item.cost)} ₽`}</span></span>
           </button>`;
@@ -489,7 +494,8 @@
           const level = state.skills[skill.id] || 0;
           const maxed = level >= skill.max;
           const cost = skillCost(skill);
-          return `<button class="system-card ${maxed ? "is-owned" : "is-buyable"}" type="button" data-skill="${skill.id}" ${maxed || state.money < cost ? "disabled" : ""}>
+          const unaffordable = !maxed && state.money < cost;
+          return `<button class="system-card ${maxed ? "is-owned" : "is-buyable"} ${unaffordable ? "is-unaffordable" : ""}" type="button" data-skill="${skill.id}" ${maxed || unaffordable ? "disabled" : ""}>
             <span class="system-card-icon">${skill.icon}</span>
             <span><strong>${skill.name} · Ур. ${level}</strong><p>${skill.description}</p><span class="system-card-price">${maxed ? "МАКСИМУМ" : `${fmt(cost)} ₽`}</span><span class="skill-track"><i style="width:${level / skill.max * 100}%"></i></span></span>
           </button>`;
@@ -501,7 +507,8 @@
           const level = state.gear[item.id] || 0;
           const maxed = level >= item.max - 1;
           const cost = item.cost[level + 1];
-          return `<button class="system-card gear-card ${maxed ? "is-owned" : "is-buyable"}" type="button" data-gear="${item.id}" ${maxed || !cost || state.money < cost ? "disabled" : ""}>
+          const unaffordable = !maxed && Boolean(cost) && state.money < cost;
+          return `<button class="system-card gear-card ${maxed ? "is-owned" : "is-buyable"} ${unaffordable ? "is-unaffordable" : ""}" type="button" data-gear="${item.id}" ${maxed || !cost || unaffordable ? "disabled" : ""}>
             <span class="system-card-icon">${item.icon}</span>
             <span><strong>${item.name} · Ур. ${level}</strong><p>${item.description}</p><span class="system-card-price">${maxed ? "МАКСИМУМ" : `${fmt(cost)} ₽`}</span><span class="gear-level">${[0,1,2,3].map((n) => `<i class="${n <= level ? "on" : ""}"></i>`).join("")}</span></span>
           </button>`;
@@ -543,14 +550,15 @@
 
       function popCoin() {
         const now = performance.now();
-        if (now - lastPop < 370) return;
+        if (now - lastPop < 1000) return;
         lastPop = now;
         const pop = document.createElement("span");
         pop.className = "coin-pop";
-        pop.textContent = `+${fmt(rate())} ₽`;
+        pop.textContent = `+${fmt(earnedSincePop)} ₽`;
         pop.style.left = `${42 + Math.random() * 18}%`;
         pop.style.top = `${38 + Math.random() * 16}%`;
         $("effects").append(pop);
+        earnedSincePop = 0;
         const bill = document.createElement("span");
         bill.className = "money-bill";
         bill.textContent = "💸";
@@ -584,9 +592,10 @@
         event.preventDefault();
         holding = true;
         commentCount = 0;
+        earnedSincePop = 0;
+        lastPop = performance.now();
         world.classList.add("is-filming");
         button.classList.add("is-holding");
-        popCoin();
         showComment();
         commentTimer = setInterval(showComment, 1650);
       }
@@ -612,7 +621,9 @@
         if (holding && state.energy > 0) {
           const drain = Math.max(5, ENERGY_DRAIN_PER_SECOND - (state.skills.resilience || 0));
           state.energy = Math.max(0, state.energy - drain * elapsed);
-          state.money += rate() * elapsed;
+          const earned = rate() * elapsed;
+          state.money += earned;
+          earnedSincePop += earned;
           state.views += 3 * elapsed;
           const humorBonus = 1 + (state.skills.humor || 0) * .12;
           state.followers += rate() * elapsed * .2 * humorBonus;
