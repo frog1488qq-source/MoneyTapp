@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10121b">
   <title>С нуля — путь блогера</title>
+  <link rel="icon" type="image/svg+xml" href="mayatra-mark.svg">
   <style>
     :root {
       color-scheme: dark;
@@ -238,6 +239,113 @@
     .toast.visible { opacity: 1; transform: translateY(0); }
     footer { padding-top: 18px; color: #747487; font-size: 10px; text-align: center; }
 
+    [hidden] { display: none !important; }
+    .start-screen, .cinema-screen {
+      position: fixed; z-index: 40; inset: 0; overflow-x: hidden; overflow-y: auto;
+      background: radial-gradient(ellipse at 75% 4%, #654d8b44, transparent 38%), #10111a;
+    }
+    .start-screen { display: flex; align-items: center; }
+    .start-screen::before, .cinema-screen::before {
+      position: fixed; inset: 0; content: ""; pointer-events: none; opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    .menu-wrap { position: relative; z-index: 1; width: min(100% - 40px, 1260px); margin: auto; padding: 22px 0 28px; }
+    .menu-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .mayatra-brand { display: flex; align-items: center; gap: 11px; }
+    .mayatra-brand img { width: 43px; height: 43px; filter: drop-shadow(0 5px 16px #ab83ff55); }
+    .mayatra-name { font-size: 14px; font-weight: 850; letter-spacing: .16em; }
+    .mayatra-caption { margin-top: 3px; color: #9994aa; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .menu-version { color: #827d91; font-size: 10px; }
+    .menu-layout { display: grid; grid-template-columns: minmax(340px, .87fr) minmax(0, 1.13fr); align-items: center; gap: clamp(24px, 5vw, 72px); padding: clamp(28px, 5vh, 58px) 0 20px; }
+    .menu-copy { max-width: 520px; }
+    .menu-eyebrow { display: flex; align-items: center; gap: 9px; color: #c3adff; font-size: 10px; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    .menu-eyebrow::before { width: 23px; height: 1px; content: ""; background: #c3adff; }
+    .menu-copy h1 { margin: 17px 0; font-size: clamp(38px, 5.2vw, 67px); line-height: .99; letter-spacing: -.065em; }
+    .menu-copy h1 em { color: #d3ff72; font-style: normal; }
+    .menu-intro { max-width: 405px; color: #aaa6b8; font-size: 14px; line-height: 1.7; }
+    .menu-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 27px; }
+    .menu-button { min-height: 47px; padding: 0 19px; border: 1px solid #ffffff1a; border-radius: 14px; background: #ffffff0a; color: #f6f1ff; font-size: 12px; font-weight: 750; cursor: pointer; transition: transform .16s, background .16s, box-shadow .16s; }
+    .menu-button:hover:not(:disabled) { transform: translateY(-2px); background: #ffffff13; }
+    .menu-button.primary { border-color: #e4ff9c; background: linear-gradient(135deg, #ddff88, #a9e34c); box-shadow: 0 8px 26px #b6ef5735; color: #19220e; }
+    .menu-button.primary:hover { box-shadow: 0 10px 32px #b6ef5755; }
+    .menu-button:disabled { opacity: .38; cursor: not-allowed; }
+    .hero-pick { padding-top: 17px; border-top: 1px solid #ffffff12; }
+    .hero-pick-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 11px; }
+    .hero-pick-head strong { font-size: 12px; }
+    .hero-pick-head span { color: #888397; font-size: 9px; }
+    .hero-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-option { display: flex; align-items: center; gap: 7px; padding: 6px 10px 6px 6px; border: 1px solid #ffffff15; border-radius: 12px; background: #ffffff07; color: #c7c2d2; cursor: pointer; transition: .15s; }
+    .hero-option:hover { border-color: #ffffff3d; background: #ffffff0d; }
+    .hero-option[aria-pressed="true"] { border-color: #c7a6ffb5; background: #a58bff1d; color: #fff; box-shadow: 0 0 0 2px #a58bff14; }
+    .hero-option img { width: 29px; height: 29px; border-radius: 9px; }
+    .hero-option span { font-size: 10px; font-weight: 700; }
+    .menu-art {
+      position: relative; min-height: 440px; aspect-ratio: 1.1; overflow: hidden; isolation: isolate;
+      border: 1px solid #ffffff20; border-radius: 28px;
+      background: linear-gradient(180deg, #23243b 0%, #53405c 57%, #bc7c72 100%);
+      box-shadow: 0 28px 95px #0008, 0 0 90px #9b79ff15;
+    }
+    .menu-art::before { position: absolute; z-index: 2; inset: 0; content: ""; background: linear-gradient(90deg, #16162277, transparent 50%, #18162544), linear-gradient(0deg, #16141d99, transparent 35%); pointer-events: none; }
+    .menu-art::after { position: absolute; z-index: 2; top: 0; right: 0; left: 0; height: 1px; content: ""; background: #ffffff59; }
+    .menu-window { position: absolute; top: 8%; right: 8%; width: 33%; height: 45%; border: 8px solid #2e293b; border-radius: 8px; background: linear-gradient(#6875a7, #e99e8e 70%, #ffd1a0); box-shadow: 0 0 60px #ffc59c42; }
+    .menu-window::before { position: absolute; top: 0; bottom: 0; left: 50%; width: 5px; content: ""; background: #383044; }
+    .menu-window::after { position: absolute; right: 0; bottom: 35%; left: 0; height: 5px; content: ""; background: #383044; }
+    .menu-window span { position: absolute; right: 0; bottom: 0; left: 0; height: 30%; background: repeating-linear-gradient(90deg, #37324c 0 15px, transparent 15px 25px); }
+    .menu-poster { position: absolute; top: 15%; left: 10%; width: 21%; aspect-ratio: .79; display: grid; place-items: center; border: 7px solid #30283b; background: linear-gradient(155deg, #efb18f, #a8738e 54%, #494467); transform: rotate(-6deg); }
+    .menu-poster span { color: #fff1d6; font-size: clamp(9px, 1.5vw, 14px); font-weight: 900; letter-spacing: .18em; transform: rotate(-8deg); }
+    .menu-floor { position: absolute; right: -15%; bottom: -34%; left: -15%; height: 52%; border-top: 2px solid #ffc1a377; background-color: #604451; background-image: linear-gradient(90deg, #282434 1px, transparent 1px), linear-gradient(#302438 1px, transparent 1px), linear-gradient(180deg, #80565b, #342b3a); background-size: 80px 100%, 100% 42px, 100%; transform: rotateX(60deg); transform-origin: top center; }
+    .menu-desk { position: absolute; z-index: 3; right: 8%; bottom: 15%; left: 8%; height: 19%; border: 1px solid #ffc59a6b; border-radius: 11px; background: linear-gradient(#c08770, #774b59 45%, #423141); box-shadow: 0 25px 35px #17121c88, inset 0 4px #ffe0bb44; transform: rotateX(7deg); }
+    .menu-ring { position: absolute; z-index: 4; bottom: 31%; left: 13%; width: 19%; aspect-ratio: 1; border: 8px solid #fff3d9; border-radius: 50%; box-shadow: 0 0 15px #fff, 0 0 54px #ffd6a9c7; }
+    .menu-ring::after { position: absolute; top: 100%; left: 45%; width: 6px; height: 85px; content: ""; background: linear-gradient(90deg, #514c5d, #b8abba, #45404f); }
+    .menu-person { position: absolute; z-index: 4; bottom: 18%; left: 43%; width: 32%; filter: drop-shadow(0 18px 22px #1a101b88); animation: idle 3s ease-in-out infinite; }
+    .menu-camera { position: absolute; z-index: 5; right: 8%; bottom: 29%; width: 80px; aspect-ratio: 1.4; border: 7px solid #292735; border-radius: 9px; background: linear-gradient(140deg, #4a3e6e, #182438); box-shadow: 0 0 26px #a69bff52; }
+    .menu-kicker { position: absolute; z-index: 5; top: 19px; left: 20px; color: #fff1de; font-size: 9px; font-weight: 800; letter-spacing: .2em; text-shadow: 0 1px 8px #000; }
+    .menu-art-title { position: absolute; z-index: 5; right: 19px; bottom: 18px; color: #fff6ed; font-size: 10px; letter-spacing: .12em; text-align: right; text-shadow: 0 2px 12px #000; }
+    .menu-art-title strong { display: block; font-size: 19px; letter-spacing: -.035em; }
+    .menu-footer { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; color: #797589; font-size: 9px; }
+
+    .confirm-card { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: 20px; background: #07070dc9; backdrop-filter: blur(12px); }
+    .confirm-content { width: min(100%, 390px); padding: 25px; border: 1px solid #ffffff24; border-radius: 22px; background: #222133; box-shadow: 0 25px 90px #0009; }
+    .confirm-content h2 { margin: 0 0 8px; font-size: 19px; }
+    .confirm-content p { margin: 0; color: #aba7b8; font-size: 12px; line-height: 1.6; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 19px; }
+
+    .cinema-screen { z-index: 50; display: grid; grid-template-rows: auto minmax(270px, 1fr) auto; align-items: center; padding: 20px; background: #0c0b11; }
+    .cinema-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; width: min(100%, 1000px); margin: 0 auto; }
+    .cinema-brand { display: flex; align-items: center; gap: 9px; color: #b7b1c6; font-size: 9px; letter-spacing: .16em; }
+    .cinema-brand img { width: 31px; height: 31px; }
+    .cinema-skip { padding: 8px 12px; border: 1px solid #ffffff25; border-radius: 10px; background: #ffffff0b; color: #d2ceda; font-size: 10px; cursor: pointer; }
+    .cinema-stage {
+      position: relative; width: min(100%, 1000px); height: min(54vh, 490px); min-height: 280px; margin: 18px auto;
+      overflow: hidden; isolation: isolate; border: 1px solid #ffffff1a; border-radius: 18px;
+      background: linear-gradient(100deg, #1d1b25, #3c303d 47%, #806060 100%);
+      box-shadow: 0 0 100px #d7917b10, 0 22px 80px #0008;
+    }
+    .cinema-stage::before { position: absolute; z-index: 6; inset: 0; content: ""; background: linear-gradient(90deg, #08080ca6, transparent 55%, #1a121733), linear-gradient(0deg, #09080dbb, transparent 30%); pointer-events: none; }
+    .cinema-room-wall { position: absolute; inset: 0 0 25%; background: radial-gradient(ellipse at 81% 32%, #ffd49a72, transparent 24%), linear-gradient(180deg, #393443, #514148); }
+    .cinema-door-frame { position: absolute; top: 6%; right: 9%; width: 30%; height: 93%; border: 12px solid #302632; border-bottom: 0; background: #ffcf9c; box-shadow: 0 0 90px #ffc28a77; }
+    .cinema-door { position: absolute; z-index: 1; top: 8%; right: 12%; width: 23%; height: 91%; border: 8px solid #493641; background: linear-gradient(135deg, #725362, #3d3341); box-shadow: 14px 0 27px #1d151e88; transform: perspective(600px) rotateY(-27deg); transform-origin: right center; }
+    .cinema-door::before { position: absolute; top: 14%; right: 11%; left: 11%; height: 29%; content: ""; border: 3px solid #b88d7e66; }
+    .cinema-door::after { position: absolute; top: 50%; right: 11%; left: 11%; height: 33%; content: ""; border: 3px solid #b88d7e66; }
+    .cinema-room-floor { position: absolute; right: -10%; bottom: -25%; left: -10%; height: 47%; border-top: 2px solid #d5a28a66; background: repeating-linear-gradient(90deg, transparent 0 110px, #1b172266 111px 113px), repeating-linear-gradient(0deg, #704a4b, #563f49 40px, #322b39 42px); transform: rotateX(55deg); transform-origin: top center; }
+    .cinema-lamp { position: absolute; top: 19%; left: 12%; width: 15%; aspect-ratio: 1; border: 7px solid #e8ca9c; border-radius: 50%; box-shadow: 0 0 16px #ffdfa7, 0 0 70px #ffbd7c77; opacity: .72; }
+    .cinema-character { position: absolute; z-index: 3; bottom: 19%; left: 23%; width: clamp(110px, 21%, 205px); filter: drop-shadow(0 18px 20px #0008); transition: transform .5s; }
+    .cinema-character.is-alone { transform: translateX(20px); }
+    .leaving-wife { position: absolute; z-index: 4; right: 16%; bottom: 17%; width: clamp(100px, 19%, 180px); filter: drop-shadow(0 15px 20px #0009); animation: exit-step 1.8s ease-in-out infinite alternate; }
+    .suitcase { position: absolute; z-index: 3; right: 30%; bottom: 15%; width: 54px; height: 72px; border: 3px solid #332a36; border-radius: 8px; background: linear-gradient(100deg, #957171, #584650); box-shadow: 0 12px 12px #0005; }
+    .suitcase::before { position: absolute; top: -12px; left: 15px; width: 17px; height: 11px; content: ""; border: 3px solid #332a36; border-bottom: 0; border-radius: 7px 7px 0 0; }
+    .cinema-dialogue { width: min(100%, 1000px); margin: 0 auto; padding: 18px clamp(16px, 3vw, 28px); border: 1px solid #ffffff1d; border-radius: 16px; background: linear-gradient(110deg, #201e2bf2, #15141df5); box-shadow: 0 15px 50px #0005; }
+    .dialogue-speaker { display: flex; align-items: center; gap: 8px; color: #d4bcff; font-size: 9px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .dialogue-speaker::before { width: 6px; height: 6px; content: ""; border-radius: 50%; background: #bc9cff; box-shadow: 0 0 9px #bc9cff; }
+    .dialogue-text { min-height: 46px; margin: 9px 0 14px; color: #f4eff8; font-size: clamp(14px, 2vw, 19px); line-height: 1.5; }
+    .dialogue-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .dialogue-progress { display: flex; gap: 5px; }
+    .dialogue-progress i { width: 20px; height: 3px; border-radius: 99px; background: #ffffff2a; }
+    .dialogue-progress i.active { background: #d3ff72; }
+    .dialogue-next { min-width: 120px; padding: 10px 15px; border: 1px solid #e4ff9c; border-radius: 11px; background: linear-gradient(135deg, #ddff88, #a9e34c); color: #1a2511; font-size: 11px; font-weight: 800; cursor: pointer; }
+    @keyframes exit-step { from { transform: translateX(0) rotate(0); } to { transform: translateX(12px) rotate(1deg); } }
+
     @keyframes idle { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
     @keyframes filming { from { transform: translateY(0) rotate(-2deg) scale(1); } to { transform: translateY(-5px) rotate(1.5deg) scale(1.015); } }
     @keyframes blink { 50% { opacity: .38; } }
@@ -247,6 +355,24 @@
     @keyframes steam { 50% { transform: translateY(-6px) rotate(-10deg); opacity: .2; } }
 
     @media (max-width: 780px) {
+      .menu-wrap { width: min(100% - 28px, 560px); padding-top: 14px; }
+      .menu-layout { grid-template-columns: 1fr; gap: 19px; padding: 34px 0 17px; }
+      .menu-copy { order: 1; }
+      .menu-art { order: 0; min-height: 0; aspect-ratio: 1.15; }
+      .menu-copy h1 { margin: 12px 0; font-size: clamp(37px, 10vw, 54px); }
+      .menu-intro { font-size: 12px; }
+      .menu-actions { margin: 18px 0 18px; }
+      .menu-button { flex: 1; }
+      .menu-art-title strong { font-size: 15px; }
+      .cinema-screen { padding: 12px; }
+      .cinema-stage { height: min(48vh, 410px); min-height: 250px; margin: 11px auto; }
+      .cinema-door-frame { right: 5%; width: 38%; }
+      .cinema-door { right: 8%; width: 30%; }
+      .cinema-character { left: 10%; width: 30%; }
+      .leaving-wife { right: 11%; width: 27%; }
+      .suitcase { right: 32%; width: 40px; height: 55px; }
+      .cinema-dialogue { padding: 14px; }
+      .dialogue-text { min-height: 58px; font-size: 14px; }
       .app { width: min(100% - 22px, 620px); padding-top: 13px; }
       .topbar { margin-bottom: 12px; }
       .chapter-pill { max-width: 48%; overflow: hidden; font-size: 9px; text-overflow: ellipsis; }
@@ -296,6 +422,22 @@
       .side-stack { grid-template-columns: 1fr; }
       .story-card, .loan-card, .goal { grid-column: auto; }
       .below-button { font-size: 9px; }
+      .menu-nav { align-items: flex-start; }
+      .menu-version { padding-top: 12px; font-size: 8px; }
+      .mayatra-brand img { width: 37px; height: 37px; }
+      .menu-art { border-radius: 20px; }
+      .menu-ring { border-width: 5px; }
+      .menu-camera { width: 54px; }
+      .hero-pick-head span { font-size: 8px; }
+      .hero-options { gap: 6px; }
+      .hero-option { gap: 5px; padding-right: 7px; }
+      .hero-option img { width: 25px; height: 25px; }
+      .hero-option span { font-size: 9px; }
+      .cinema-top { padding: 2px; }
+      .cinema-brand { font-size: 8px; }
+      .cinema-stage { min-height: 245px; border-radius: 13px; }
+      .cinema-dialogue { border-radius: 13px; }
+      .dialogue-next { min-width: 105px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -303,7 +445,99 @@
   </style>
 </head>
 <body>
-  <main class="app">
+  <section class="start-screen" id="start-screen" aria-label="Главное меню">
+    <div class="menu-wrap">
+      <header class="menu-nav">
+        <div class="mayatra-brand">
+          <img src="mayatra-mark.svg" alt="Логотип Mayatra">
+          <div><div class="mayatra-name">MAYATRA</div><div class="mayatra-caption">independent game studio</div></div>
+        </div>
+        <div class="menu-version">ПРЕДСТАВЛЯЕТ · ИСТОРИЮ О НОВОМ СТАРТЕ</div>
+      </header>
+      <div class="menu-layout">
+        <div class="menu-copy">
+          <div class="menu-eyebrow">История одного блогера</div>
+          <h1>Когда одна дверь закрылась,<br><em>включилась камера.</em></h1>
+          <p class="menu-intro">Он потерял привычную жизнь, остался с долгом и старым телефоном. Теперь всё зависит от одного ролика. Твоя история начинается здесь.</p>
+          <div class="menu-actions">
+            <button class="menu-button primary" id="new-game" type="button">▶ &nbsp;Начать историю</button>
+            <button class="menu-button" id="continue-game" type="button" disabled>Продолжить</button>
+          </div>
+          <div class="hero-pick">
+            <div class="hero-pick-head"><strong>Выбери главного героя</strong><span>его история — в твоих руках</span></div>
+            <div class="hero-options" id="hero-options" role="group" aria-label="Выбор главного героя"></div>
+          </div>
+        </div>
+        <div class="menu-art" role="img" aria-label="Молодой блогер готовит свою первую съёмку в небольшой студии">
+          <div class="menu-window"><span></span></div>
+          <div class="menu-poster"><span>MAYATRA<br>STUDIO</span></div>
+          <div class="menu-floor"></div>
+          <div class="menu-ring"></div>
+          <div class="menu-person" id="menu-character"></div>
+          <div class="menu-desk"></div>
+          <div class="menu-camera"></div>
+          <div class="menu-kicker">НОВАЯ ИСТОРИЯ · 2026</div>
+          <div class="menu-art-title">ОДНА КОМНАТА.<strong>ЦЕЛАЯ ЖИЗНЬ ВПЕРЕДИ.</strong></div>
+        </div>
+      </div>
+      <div class="menu-footer"><span>© MAYATRA STUDIO</span><span>Небольшая история о том, как начать заново</span></div>
+    </div>
+    <div class="confirm-card" id="reset-confirm" hidden>
+      <div class="confirm-content" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+        <h2 id="reset-title">Начать новую историю?</h2>
+        <p>Текущий прогресс будет заменён новой игрой. Выбранный герой сохранится.</p>
+        <div class="confirm-actions">
+          <button class="menu-button" id="cancel-reset" type="button">Отмена</button>
+          <button class="menu-button primary" id="confirm-reset" type="button">Начать заново</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cinema-screen" id="cinema-screen" aria-label="Вступительная сцена" hidden>
+    <div class="cinema-top">
+      <div class="cinema-brand"><img src="mayatra-mark.svg" alt=""><span>MAYATRA STUDIO · ИСТОРИЯ О НОВОМ СТАРТЕ</span></div>
+      <button class="cinema-skip" id="skip-intro" type="button">Пропустить сцену ↗</button>
+    </div>
+    <div class="cinema-stage">
+      <div class="cinema-room-wall"></div>
+      <div class="cinema-lamp"></div>
+      <div class="cinema-door-frame"></div>
+      <div class="cinema-door"></div>
+      <div class="cinema-room-floor"></div>
+      <div class="cinema-character" id="cinema-character"></div>
+      <svg class="leaving-wife" id="leaving-wife" viewBox="0 0 180 360" role="img" aria-label="Жена героя уходит через открытую дверь" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wife-coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d89c91"/><stop offset="1" stop-color="#76566f"/></linearGradient>
+          <linearGradient id="wife-skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d3b1"/><stop offset="1" stop-color="#c88a78"/></linearGradient>
+        </defs>
+        <ellipse cx="92" cy="347" rx="61" ry="10" fill="#140f19" opacity=".4"/>
+        <path d="m53 153 72 3 19 136-46 51-51-45z" fill="url(#wife-coat)"/>
+        <path d="m73 280 27 3-9 68-26-1zM112 281l22-8 21 68-25 8z" fill="#39313d"/>
+        <path d="m63 335 30 1-1 13H57c-8-4-4-10 6-14zM132 334l24-1 12 13-38 2z" fill="#25212d"/>
+        <path d="m54 169-33 86 13 9 44-69M125 167l26 79-13 12-36-67" fill="url(#wife-skin)"/>
+        <path d="M74 139h43v38c-12 15-32 15-43 0z" fill="url(#wife-skin)"/>
+        <ellipse cx="94" cy="98" rx="46" ry="57" fill="url(#wife-skin)"/>
+        <path d="M48 100c-7-53 16-80 54-79 42 1 57 29 42 79l-12-10-3-37c-25 17-49 22-76 17l-2 42z" fill="#352a38"/>
+        <path d="M63 63c9-34 46-48 77-28-28-5-51 8-77 28z" fill="#493344"/>
+        <ellipse cx="77" cy="102" rx="3.5" ry="5" fill="#332631"/><ellipse cx="109" cy="102" rx="3.5" ry="5" fill="#332631"/>
+        <path d="M83 125c8 5 16 5 23 0" fill="none" stroke="#995b61" stroke-width="3" stroke-linecap="round"/>
+        <path d="M83 153 99 180l12-25" fill="#f3ddd4" opacity=".72"/>
+        <path d="M50 169c12 13 29 21 46 21 17 0 30-7 39-17l10 117c-32 12-75 12-105-5z" fill="url(#wife-coat)"/>
+      </svg>
+      <div class="suitcase" id="suitcase" aria-hidden="true"></div>
+    </div>
+    <div class="cinema-dialogue">
+      <div class="dialogue-speaker" id="dialogue-speaker">Лена</div>
+      <p class="dialogue-text" id="dialogue-text"></p>
+      <div class="dialogue-bottom">
+        <div class="dialogue-progress" id="dialogue-progress" aria-hidden="true"></div>
+        <button class="dialogue-next" id="dialogue-next" type="button">Дальше →</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="app" id="game-app" hidden>
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">↗</div>
@@ -409,14 +643,16 @@
       ];
       const characters = [
         { name: "Артём", skin: "#e9ae83", hair: "#39272b", hoodie: "#78a7b5", accent: "#d48b78", style: 0 },
-        { name: "Мира", skin: "#f0c49f", hair: "#67405c", hoodie: "#a988d7", accent: "#ef9aaa", style: 1 },
+        { name: "Илья", skin: "#f0c49f", hair: "#67405c", hoodie: "#a988d7", accent: "#ef9aaa", style: 1 },
         { name: "Даня", skin: "#c98562", hair: "#27252b", hoodie: "#d58a57", accent: "#e1c47b", style: 2 },
-        { name: "Лея", skin: "#dca27f", hair: "#28243a", hoodie: "#78a786", accent: "#e69c88", style: 3 },
+        { name: "Егор", skin: "#dca27f", hair: "#28243a", hoodie: "#78a786", accent: "#e69c88", style: 3 },
         { name: "Саша", skin: "#f0c8a5", hair: "#b97943", hoodie: "#748ed0", accent: "#d6a05e", style: 4 },
         { name: "Рома", skin: "#aa7059", hair: "#252229", hoodie: "#bd7181", accent: "#e4bd8e", style: 5 }
       ];
-      const initialState = { money: 0, energy: ENERGY_MAX, followers: 0, views: 0, debt: 500, owned: [], chapter: 0, character: Math.floor(Math.random() * characters.length) };
+      const initialState = { money: 0, energy: ENERGY_MAX, followers: 0, views: 0, debt: 500, owned: [], chapter: 0, character: Math.floor(Math.random() * characters.length), introSeen: false };
+      let hasProgress = false;
       let state = loadState();
+      let introIndex = 0;
       let holding = false;
       let lastTick = performance.now();
       let saveTimer = 0;
@@ -435,6 +671,10 @@
         try {
           const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
           if (!saved || typeof saved !== "object") return { ...initialState };
+          const hasExistingGame = Number(saved.money) > 0 || Number(saved.followers) > 0 ||
+            Number(saved.views) > 0 || Number(saved.debt) < initialState.debt ||
+            (Array.isArray(saved.owned) && saved.owned.length > 0);
+          hasProgress = saved.introSeen === true || hasExistingGame;
           return {
             ...initialState,
             money: Math.max(0, Number(saved.money) || 0),
@@ -444,7 +684,8 @@
             debt: Math.max(0, Number(saved.debt) || 0),
             owned: Array.isArray(saved.owned) ? saved.owned.filter((id) => upgrades.some((item) => item.id === id)) : [],
             chapter: Math.min(chapters.length - 1, Math.max(0, Number(saved.chapter) || 0)),
-            character: Number.isInteger(saved.character) && characters[saved.character] ? saved.character : Math.floor(Math.random() * characters.length)
+            character: Number.isInteger(saved.character) && characters[saved.character] ? saved.character : Math.floor(Math.random() * characters.length),
+            introSeen: saved.introSeen === true || (saved.introSeen === undefined && hasExistingGame)
           };
         } catch (error) {
           console.warn("Не удалось загрузить сохранение:", error);
@@ -467,7 +708,7 @@
       function hairShape(style, color) {
         const shapes = [
           `<path d="M66 112c-12-53 12-91 62-93 49-2 80 31 69 91l-19 18-99-2z" fill="${color}"/><path d="M73 80c18-35 42-49 74-43 18 3 35 15 47 35-30-13-55-19-78-11-17 6-29 17-44 34z" fill="${color}"/>`,
-          `<path d="M61 111c-15-52 3-99 61-104 51-5 89 34 78 96l-5 55-16-5 3-67c-17 15-35 19-51 17-20-2-36-14-50-30l1 79-17 6z" fill="${color}"/><path d="M73 67c26-42 77-46 114-9-33-10-66-7-114 9z" fill="${color}"/>`,
+          `<path d="M65 111c-13-55 11-95 63-98 52-3 82 32 69 91l-17 12c4-26-1-48-10-61-10 14-24 19-40 16-22-4-42 8-61 25l2 27-16 7z" fill="${color}"/><path d="M72 61c25-39 72-48 109-21-34-4-66 3-109 21z" fill="${color}"/>`,
           `<path d="M66 113c-11-60 15-96 67-96 49 0 73 35 64 92l-20 8c0-32-7-51-21-66-19 18-47 24-85 20l5 47z" fill="${color}"/><path d="M85 45c18-28 59-42 89-21l-10 34c-25-14-50-18-79-13z" fill="${color}"/>`,
           `<path d="M61 111c-11-54 9-91 63-96 52-5 85 34 74 94l-13 22-18-17c11-30 6-55-10-73-20 25-43 39-83 40l2 42-14 8z" fill="${color}"/><path d="M74 63c20-39 70-52 105-27-33 1-59 13-84 37z" fill="${color}"/>`,
           `<path d="M66 111c-14-49 8-89 59-96 50-7 82 25 76 81-16-11-27-27-32-48-20 22-46 35-88 38l4 38-18 9z" fill="${color}"/><path d="M73 60c27-39 73-47 111-23-35-3-69 8-111 23z" fill="${color}"/>`,
@@ -476,23 +717,22 @@
         return shapes[style];
       }
 
-      function renderCharacter() {
-        const person = characters[state.character];
-        $("character").innerHTML = `<svg class="character-art" viewBox="0 0 280 450" role="img" aria-label="${person.name}, начинающий блогер" xmlns="http://www.w3.org/2000/svg">
+      function characterMarkup(person, prefix) {
+        return `<svg class="character-art" viewBox="0 0 280 450" role="img" aria-label="${person.name}, начинающий блогер" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${person.accent}"/><stop offset=".45" stop-color="${person.hoodie}"/><stop offset="1" stop-color="#34364c"/></linearGradient>
-            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0bd"/><stop offset="1" stop-color="${person.skin}"/></linearGradient>
-            <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${person.accent}"/><stop offset=".25" stop-color="${person.hair}"/><stop offset="1" stop-color="${person.hair}"/></linearGradient>
+            <linearGradient id="${prefix}-hoodie" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${person.accent}"/><stop offset=".45" stop-color="${person.hoodie}"/><stop offset="1" stop-color="#34364c"/></linearGradient>
+            <linearGradient id="${prefix}-skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0bd"/><stop offset="1" stop-color="${person.skin}"/></linearGradient>
+            <linearGradient id="${prefix}-hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${person.accent}"/><stop offset=".25" stop-color="${person.hair}"/><stop offset="1" stop-color="${person.hair}"/></linearGradient>
           </defs>
           <ellipse cx="142" cy="431" rx="92" ry="15" fill="#171522" opacity=".22"/>
-          <path d="M72 253c14-25 34-37 67-39 41-3 72 14 84 47l25 153H38z" fill="url(#hoodie)"/>
+          <path d="M72 253c14-25 34-37 67-39 41-3 72 14 84 47l25 153H38z" fill="url(#${prefix}-hoodie)"/>
           <path d="M104 226c12 19 24 28 39 28s31-10 43-30l14 25c-12 30-34 46-58 46-26 0-48-17-61-44z" fill="#ffffff1c"/>
-          <path d="M103 340c-28-18-46-38-48-62-2-17 9-30 24-28 17 2 24 28 40 39l30 19-15 31z" fill="url(#skin)"/>
-          <path d="M177 326c21-26 31-52 44-68 9-12 24-9 29 2 8 17-8 43-26 65l-22 28z" fill="url(#skin)"/>
-          <path d="M115 154h52v83c-10 17-38 17-51 0z" fill="url(#skin)"/>
-          <ellipse cx="139" cy="119" rx="66" ry="78" fill="url(#skin)"/>
+          <path d="M103 340c-28-18-46-38-48-62-2-17 9-30 24-28 17 2 24 28 40 39l30 19-15 31z" fill="url(#${prefix}-skin)"/>
+          <path d="M177 326c21-26 31-52 44-68 9-12 24-9 29 2 8 17-8 43-26 65l-22 28z" fill="url(#${prefix}-skin)"/>
+          <path d="M115 154h52v83c-10 17-38 17-51 0z" fill="url(#${prefix}-skin)"/>
+          <ellipse cx="139" cy="119" rx="66" ry="78" fill="url(#${prefix}-skin)"/>
           <ellipse cx="74" cy="127" rx="10" ry="17" fill="${person.skin}"/><ellipse cx="204" cy="127" rx="10" ry="17" fill="${person.skin}"/>
-          ${hairShape(person.style, "url(#hair)")}
+          ${hairShape(person.style, `url(#${prefix}-hair)`)}
           <path d="M99 121c9-7 18-7 27-1" fill="none" stroke="${person.hair}" stroke-width="5" stroke-linecap="round"/>
           <path d="M154 120c9-6 18-5 26 1" fill="none" stroke="${person.hair}" stroke-width="5" stroke-linecap="round"/>
           <ellipse cx="115" cy="137" rx="5" ry="7" fill="#302630"/><ellipse cx="164" cy="137" rx="5" ry="7" fill="#302630"/>
@@ -502,12 +742,29 @@
           <ellipse cx="96" cy="160" rx="11" ry="5" fill="#e98d88" opacity=".32"/><ellipse cx="179" cy="159" rx="11" ry="5" fill="#e98d88" opacity=".32"/>
           <path d="M130 263l10 14 10-14 10 69-20 17-19-17z" fill="#f3d9d0" opacity=".8"/>
           <path d="M114 303c13 10 43 12 57 0l11 12c-17 20-60 20-79 0z" fill="${person.accent}"/>
-          <path d="M52 287c-5 20 10 41 36 58l31-31-23-31c-17-11-37-15-44 4z" fill="url(#skin)"/>
-          <path d="M193 298c17-17 29-34 38-43 11-11 24-5 23 7-1 16-18 38-37 59l-31 31-21-23z" fill="url(#skin)"/>
-          <path d="M73 376c28 4 56 10 79 11 27 1 43-8 66-16l10 44H47z" fill="url(#hoodie)"/>
+          <path d="M52 287c-5 20 10 41 36 58l31-31-23-31c-17-11-37-15-44 4z" fill="url(#${prefix}-skin)"/>
+          <path d="M193 298c17-17 29-34 38-43 11-11 24-5 23 7-1 16-18 38-37 59l-31 31-21-23z" fill="url(#${prefix}-skin)"/>
+          <path d="M73 376c28 4 56 10 79 11 27 1 43-8 66-16l10 44H47z" fill="url(#${prefix}-hoodie)"/>
           <path d="M89 300l-13 20M199 322l18 11" stroke="#ffffff36" stroke-width="4" stroke-linecap="round"/>
           <circle cx="238" cy="257" r="4" fill="${person.accent}"/>
         </svg>`;
+      }
+
+      function renderHeroOptions() {
+        $("hero-options").innerHTML = characters.map((person, index) => `
+          <button class="hero-option" type="button" data-character="${index}" aria-pressed="${state.character === index}">
+            <img src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="${person.hoodie}"/><path d="M5 48c2-13 8-18 19-18s17 5 19 18" fill="${person.accent}"/><ellipse cx="24" cy="21" rx="13" ry="15" fill="${person.skin}"/><path d="${person.style === 2 || person.style === 4 ? "M11 20c-1-11 5-17 14-17 10 0 15 7 12 18l-4-7c-5 2-12 2-19 0l-1 8z" : "M11 20C9 9 15 4 24 4c10 0 15 7 12 17l-4-5c-6-3-13-3-20 1z"}" fill="${person.hair}"/><circle cx="20" cy="22" r="1.5" fill="#29222d"/><circle cx="29" cy="22" r="1.5" fill="#29222d"/></svg>`) }" alt="">
+            <span>${person.name}</span>
+          </button>`).join("");
+      }
+
+      function renderCharacter() {
+        const person = characters[state.character];
+        $("character").innerHTML = characterMarkup(person, "studio");
+        $("menu-character").innerHTML = characterMarkup(person, "menu");
+        $("cinema-character").innerHTML = characterMarkup(person, "cinema");
+        $("scene-description").textContent = `${person.name} · старый телефон, лампа и большая мечта`;
+        renderHeroOptions();
         $("scene-description").textContent = `${person.name} · старый телефон, лампа и большая мечта`;
       }
 
@@ -556,6 +813,55 @@
           const owned = state.owned.includes(item.id);
           node.disabled = owned || state.money < item.cost;
         });
+      }
+
+      const introBeats = [
+        { speaker: "Лена", text: "«Я больше не могу ждать, когда ты решишься. Я ухожу».", alone: false },
+        { speaker: "Тишина", text: "Он хотел что-то ответить, но дверь уже закрылась. В квартире стало слишком тихо.", alone: true },
+        { speaker: "Он", text: "На столе остался старый телефон. «Ладно. Тогда попробую начать с нуля».", alone: true }
+      ];
+
+      function renderIntroBeat() {
+        const beat = introBeats[introIndex];
+        $("dialogue-speaker").textContent = beat.speaker;
+        $("dialogue-text").textContent = beat.text;
+        $("dialogue-next").textContent = introIndex === introBeats.length - 1 ? "Открыть студию →" : "Дальше →";
+        $("cinema-character").classList.toggle("is-alone", beat.alone);
+        $("leaving-wife").hidden = beat.alone;
+        $("suitcase").hidden = beat.alone;
+        $("dialogue-progress").innerHTML = introBeats.map((_, index) =>
+          `<i class="${index <= introIndex ? "active" : ""}"></i>`).join("");
+      }
+
+      function showGame() {
+        $("cinema-screen").hidden = true;
+        $("start-screen").hidden = true;
+        $("game-app").hidden = false;
+        render();
+      }
+
+      function finishIntro() {
+        state.introSeen = true;
+        hasProgress = true;
+        saveState();
+        showGame();
+      }
+
+      function beginIntro() {
+        introIndex = 0;
+        $("reset-confirm").hidden = true;
+        $("start-screen").hidden = true;
+        $("cinema-screen").hidden = false;
+        renderCharacter();
+        renderIntroBeat();
+      }
+
+      function startNewStory() {
+        const selectedCharacter = state.character;
+        state = { ...initialState, owned: [], character: selectedCharacter, introSeen: false };
+        hasProgress = false;
+        beginIntro();
+        saveState();
       }
 
       function showToast(message) {
@@ -607,6 +913,10 @@
       function tick(now) {
         const elapsed = Math.min((now - lastTick) / 1000, 0.25);
         lastTick = now;
+        if ($("game-app").hidden) {
+          requestAnimationFrame(tick);
+          return;
+        }
         if (holding && state.energy > 0) {
           state.energy = Math.max(0, state.energy - ENERGY_DRAIN_PER_SECOND * elapsed);
           state.money += rate() * elapsed;
@@ -680,9 +990,46 @@
         saveState();
       });
 
+      $("hero-options").addEventListener("click", (event) => {
+        const option = event.target.closest("[data-character]");
+        if (!option) return;
+        const index = Number(option.dataset.character);
+        if (!Number.isInteger(index) || !characters[index] || state.character === index) return;
+        state.character = index;
+        renderCharacter();
+        saveState();
+      });
+
+      $("new-game").addEventListener("click", () => {
+        if (hasProgress) {
+          $("reset-confirm").hidden = false;
+          $("cancel-reset").focus();
+          return;
+        }
+        startNewStory();
+      });
+      $("cancel-reset").addEventListener("click", () => {
+        $("reset-confirm").hidden = true;
+        $("new-game").focus();
+      });
+      $("confirm-reset").addEventListener("click", startNewStory);
+      $("continue-game").addEventListener("click", () => {
+        if (hasProgress) showGame();
+      });
+      $("dialogue-next").addEventListener("click", () => {
+        if (introIndex < introBeats.length - 1) {
+          introIndex += 1;
+          renderIntroBeat();
+        } else {
+          finishIntro();
+        }
+      });
+      $("skip-intro").addEventListener("click", finishIntro);
+
       renderCharacter();
       renderUpgrades();
       render();
+      $("continue-game").disabled = !hasProgress;
       requestAnimationFrame(tick);
       window.addEventListener("beforeunload", saveState);
     })();
