@@ -91,6 +91,26 @@
     .repay-button { width: 100%; min-height: 36px; border: 2px solid #454d49; border-radius: 10px; background: #9bdc6b; color: #27352a; font-size: 10px; font-weight: 950; cursor: pointer; }
     .repay-button:disabled { opacity: .45; cursor: not-allowed; }
 
+    .system-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .system-card { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; min-height: 82px; padding: 9px; border: 2px solid #abb2aa; border-radius: 13px; background: #fffdf6; color: #27333b; text-align: left; }
+    .system-card.is-buyable { cursor: pointer; }
+    .system-card.is-owned { border-color: #77a65e; background: #eff7df; }
+    .system-card-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 2px solid #505a59; border-radius: 11px; background: #e7e2d5; font-size: 20px; }
+    .system-card strong { display: block; font-size: 10px; font-weight: 950; }
+    .system-card p { margin: 3px 0 5px; color: #66737a; font-size: 8px; line-height: 1.25; }
+    .system-card-price { color: #387c41; font-size: 9px; font-weight: 950; }
+    .skill-track { height: 5px; margin-top: 6px; overflow: hidden; border-radius: 99px; background: #d4d8cf; }
+    .skill-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #65b85e, #c8e84c); }
+    .gear-card { grid-template-columns: 42px minmax(0, 1fr); }
+    .gear-level { display: flex; gap: 3px; margin-top: 5px; }
+    .gear-level i { width: 10px; height: 5px; border: 1px solid #5d7561; border-radius: 99px; background: #dde2d6; }
+    .gear-level i.on { background: #63b65d; }
+    .house-decoration { position: absolute; z-index: 3; pointer-events: none; font-size: clamp(20px, 6vw, 34px); filter: drop-shadow(2px 3px #1f2a2a55); }
+    .house-decoration.paint { right: 28%; bottom: 18%; }
+    .house-decoration.lamp { left: 24%; bottom: 30%; }
+    .house-decoration.garden { right: 8%; bottom: 23%; }
+    .house-decoration.piano { left: 37%; bottom: 17%; }
+
     .loading-screen { position: fixed; z-index: 20; inset: 0; overflow: hidden; background: #d7d7d5; color: #17212b; }
     .splash-logo { position: absolute; z-index: 2; inset: 0; display: grid; align-content: center; justify-items: center; gap: 12px; background: #d7d7d5; transition: opacity .65s ease, transform .65s ease; }
     .splash-logo img { width: 76px; height: 76px; filter: grayscale(1); }
@@ -210,18 +230,31 @@
       </div>
       <div class="sheet-backdrop" id="studio-sheet" hidden>
         <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="studio-title">
-          <div class="sheet-head"><h2 id="studio-title">Прокачка блога</h2><button class="sheet-close" data-close type="button" aria-label="Закрыть">×</button></div>
-          <div class="upgrade-list" id="upgrade-list"></div>
+          <div class="sheet-head"><h2 id="studio-title">📷 Техника съёмки</h2><button class="sheet-close" data-close type="button" aria-label="Закрыть">×</button></div>
+          <div class="system-grid" id="gear-upgrades"></div>
           <div class="debt-box"><div class="debt-line"><strong>🤝 Долг другу</strong><span id="debt-amount">500 ₽</span></div><p>Друг одолжил на первый ролик. Возвращай понемногу.</p><button class="repay-button" id="repay-button" type="button">Вернуть 100 ₽</button></div>
         </section>
       </div>
+      <div class="sheet-backdrop" id="home-sheet" hidden>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="home-title">
+          <div class="sheet-head"><h2 id="home-title">🏠 Обустрой дом</h2><button class="sheet-close" data-close type="button" aria-label="Закрыть">×</button></div>
+          <div class="system-grid" id="home-upgrades"></div>
+        </section>
+      </div>
+      <div class="sheet-backdrop" id="skills-sheet" hidden>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="skills-title">
+          <div class="sheet-head"><h2 id="skills-title">✨ Навыки блогера</h2><button class="sheet-close" data-close type="button" aria-label="Закрыть">×</button></div>
+          <div class="system-grid" id="skill-upgrades"></div>
+        </section>
+      </div>
+      <div id="house-decorations" aria-hidden="true"></div>
     </section>
 
     <nav class="bottom-nav" aria-label="Игровое меню">
-      <button class="nav-button active" id="home-button" type="button" aria-label="Дом"><span class="nav-icon">⌂</span><span class="nav-label">ДОМ</span></button>
+      <button class="nav-button active" id="home-button" type="button" aria-label="Прокачка дома"><span class="nav-icon">⌂</span><span class="nav-label">ДОМ</span></button>
       <button class="nav-button shoot" id="shoot-button" type="button" aria-label="Удерживай, чтобы снимать"><span class="nav-icon">📹</span><span class="nav-label">СНИМАТЬ</span></button>
-      <button class="nav-button" id="hero-nav-button" type="button" aria-label="Сменить героя"><span class="nav-icon">👕</span><span class="nav-label">ГЕРОЙ</span></button>
-      <button class="nav-button" id="studio-button" type="button" aria-label="Улучшения"><span class="nav-icon">📊</span><span class="nav-label">БЛОГ</span></button>
+      <button class="nav-button" id="skills-button" type="button" aria-label="Навыки харизмы и эмоций"><span class="nav-icon">✨</span><span class="nav-label">НАВЫКИ</span></button>
+      <button class="nav-button" id="studio-button" type="button" aria-label="Камера и техника"><span class="nav-icon">🎥</span><span class="nav-label">ТЕХНИКА</span></button>
     </nav>
   </main>
 
@@ -262,11 +295,23 @@
       const ENERGY_DRAIN_PER_SECOND = 10;
       const ENERGY_REGEN_PER_SECOND = 6;
       const SAVE_KEY = "snulya-blogger-save-v1";
-      const upgrades = [
-        { id: "ring", name: "Кольцевая лампа", icon: "💡", description: "+5 ₽ за секунду", cost: 80, rate: 5 },
-        { id: "mic", name: "Микрофон", icon: "🎙️", description: "+18 ₽ за секунду", cost: 450, rate: 18 },
-        { id: "camera", name: "Камера", icon: "📷", description: "+60 ₽ за секунду", cost: 1600, rate: 60 },
-        { id: "editor", name: "Монтажёр", icon: "✂️", description: "+180 ₽ за секунду", cost: 6000, rate: 180 }
+      const homeUpgrades = [
+        { id: "paint", name: "Новая дверь", icon: "🎨", description: "Обновляет вход и двор", cost: 180, decor: "paint" },
+        { id: "lamp", name: "Дворовый фонарь", icon: "🏮", description: "Красивая съёмка вечером", cost: 420, decor: "lamp" },
+        { id: "garden", name: "Клумба и сад", icon: "🌻", description: "Дом выглядит богаче", cost: 950, decor: "garden" },
+        { id: "piano", name: "Старая гитара", icon: "🎸", description: "Новый реквизит в кадре", cost: 2600, decor: "piano" }
+      ];
+      const skills = [
+        { id: "charisma", name: "Харизма", icon: "😎", description: "+8% денег за уровень", max: 5 },
+        { id: "empathy", name: "Эмпатия", icon: "🤝", description: "+1.5 энергии/сек за уровень", max: 5 },
+        { id: "humor", name: "Юмор", icon: "😂", description: "+12% подписчиков за уровень", max: 5 },
+        { id: "resilience", name: "Стойкость", icon: "🧠", description: "Меньше расход энергии", max: 5 }
+      ];
+      const gear = [
+        { id: "phone", name: "Смартфон", icon: "📱", description: "Базовая съёмка", max: 4, cost: [0, 220, 900, 3500], bonus: [0, 8, 18, 35] },
+        { id: "camera", name: "Камера", icon: "📷", description: "Качество ролика", max: 4, cost: [0, 650, 2200, 8000], bonus: [0, 15, 38, 75] },
+        { id: "mic", name: "Микрофон", icon: "🎙️", description: "Чистый голос", max: 4, cost: [0, 420, 1600, 5200], bonus: [0, 10, 25, 55] },
+        { id: "light", name: "Освещение", icon: "💡", description: "Яркая картинка", max: 4, cost: [0, 180, 700, 2600], bonus: [0, 5, 14, 30] }
       ];
       const chapters = [
         { at: 0, title: "Первый ролик" },
@@ -282,7 +327,12 @@
         { name: "Саша", skin: "#f0c8a5", hair: "#b97943", hoodie: "#617daa", accent: "#d6a05e", style: 4 },
         { name: "Рома", skin: "#aa7059", hair: "#252229", hoodie: "#bd7181", accent: "#e4bd8e", style: 5 }
       ];
-      const initialState = { money: 0, energy: ENERGY_MAX, followers: 0, views: 0, debt: 500, owned: [], chapter: 0, character: 0 };
+      const initialState = {
+        money: 0, energy: ENERGY_MAX, followers: 0, views: 0, debt: 500,
+        owned: [], chapter: 0, character: 0,
+        home: [], skills: { charisma: 0, empathy: 0, humor: 0, resilience: 0 },
+        gear: { phone: 1, camera: 0, mic: 0, light: 0 }
+      };
       let state = loadState();
       let holding = false;
       let gameReady = false;
@@ -307,9 +357,22 @@
             followers: Math.max(0, Number(saved.followers) || 0),
             views: Math.max(0, Number(saved.views) || 0),
             debt: Math.max(0, Number(saved.debt) || 0),
-            owned: Array.isArray(saved.owned) ? saved.owned.filter((id) => upgrades.some((item) => item.id === id)) : [],
+            owned: Array.isArray(saved.owned) ? saved.owned : [],
             chapter: Math.min(chapters.length - 1, Math.max(0, Number(saved.chapter) || 0)),
-            character: Number.isInteger(saved.character) && characters[saved.character] ? saved.character : 0
+            character: Number.isInteger(saved.character) && characters[saved.character] ? saved.character : 0,
+            home: Array.isArray(saved.home) ? saved.home.filter((id) => homeUpgrades.some((item) => item.id === id)) : [],
+            skills: {
+              charisma: Math.min(5, Math.max(0, Number(saved.skills?.charisma) || 0)),
+              empathy: Math.min(5, Math.max(0, Number(saved.skills?.empathy) || 0)),
+              humor: Math.min(5, Math.max(0, Number(saved.skills?.humor) || 0)),
+              resilience: Math.min(5, Math.max(0, Number(saved.skills?.resilience) || 0))
+            },
+            gear: {
+              phone: Math.min(3, Math.max(1, Number(saved.gear?.phone) || 1)),
+              camera: Math.min(3, Math.max(0, Number(saved.gear?.camera) || 0)),
+              mic: Math.min(3, Math.max(0, Number(saved.gear?.mic) || 0)),
+              light: Math.min(3, Math.max(0, Number(saved.gear?.light) || 0))
+            }
           };
         } catch (error) {
           console.warn("Не удалось загрузить сохранение:", error);
@@ -326,7 +389,9 @@
       }
 
       function rate() {
-        return 10 + upgrades.reduce((sum, item) => sum + (state.owned.includes(item.id) ? item.rate : 0), 0);
+        const gearBonus = gear.reduce((sum, item) => sum + item.bonus[state.gear[item.id] || 0], 0) / 100;
+        const charismaBonus = 1 + (state.skills.charisma || 0) * .08;
+        return Math.round(10 * (1 + gearBonus) * charismaBonus);
       }
 
       function portrait(person) {
@@ -382,13 +447,44 @@
           </button>`).join("");
       }
 
-      function renderUpgrades() {
-        $("upgrade-list").innerHTML = upgrades.map((item) => {
-          const owned = state.owned.includes(item.id);
-          return `<button class="upgrade" type="button" data-upgrade="${item.id}" ${owned || state.money < item.cost ? "disabled" : ""}>
-            <span class="upgrade-icon" aria-hidden="true">${item.icon}</span>
-            <span><span class="upgrade-name">${item.name}${owned ? " ✓" : ""}</span><span class="upgrade-description">${owned ? "Уже куплено" : item.description}</span></span>
-            <span class="upgrade-price">${owned ? "ГОТОВО" : `${fmt(item.cost)} ₽`}</span>
+      function skillCost(skill) {
+        const level = state.skills[skill.id] || 0;
+        return 100 * (level + 1) * (level + 1);
+      }
+
+      function renderHomeUpgrades() {
+        $("home-upgrades").innerHTML = homeUpgrades.map((item) => {
+          const owned = state.home.includes(item.id);
+          return `<button class="system-card ${owned ? "is-owned" : "is-buyable"}" type="button" data-home="${item.id}" ${owned || state.money < item.cost ? "disabled" : ""}>
+            <span class="system-card-icon">${item.icon}</span>
+            <span><strong>${item.name}</strong><p>${item.description}</p><span class="system-card-price">${owned ? "УСТАНОВЛЕНО" : `${fmt(item.cost)} ₽`}</span></span>
+          </button>`;
+        }).join("");
+        const decorations = homeUpgrades.filter((item) => state.home.includes(item.id));
+        $("house-decorations").innerHTML = decorations.map((item) =>
+          `<span class="house-decoration ${item.decor}">${item.icon}</span>`).join("");
+      }
+
+      function renderSkillUpgrades() {
+        $("skill-upgrades").innerHTML = skills.map((skill) => {
+          const level = state.skills[skill.id] || 0;
+          const maxed = level >= skill.max;
+          const cost = skillCost(skill);
+          return `<button class="system-card ${maxed ? "is-owned" : "is-buyable"}" type="button" data-skill="${skill.id}" ${maxed || state.money < cost ? "disabled" : ""}>
+            <span class="system-card-icon">${skill.icon}</span>
+            <span><strong>${skill.name} · Ур. ${level}</strong><p>${skill.description}</p><span class="system-card-price">${maxed ? "МАКСИМУМ" : `${fmt(cost)} ₽`}</span><span class="skill-track"><i style="width:${level / skill.max * 100}%"></i></span></span>
+          </button>`;
+        }).join("");
+      }
+
+      function renderGearUpgrades() {
+        $("gear-upgrades").innerHTML = gear.map((item) => {
+          const level = state.gear[item.id] || 0;
+          const maxed = level >= item.max - 1;
+          const cost = item.cost[level + 1];
+          return `<button class="system-card gear-card ${maxed ? "is-owned" : "is-buyable"}" type="button" data-gear="${item.id}" ${maxed || !cost || state.money < cost ? "disabled" : ""}>
+            <span class="system-card-icon">${item.icon}</span>
+            <span><strong>${item.name} · Ур. ${level}</strong><p>${item.description}</p><span class="system-card-price">${maxed ? "МАКСИМУМ" : `${fmt(cost)} ₽`}</span><span class="gear-level">${[0,1,2,3].map((n) => `<i class="${n <= level ? "on" : ""}"></i>`).join("")}</span></span>
           </button>`;
         }).join("");
       }
@@ -408,17 +504,22 @@
         $("scene-title").textContent = chapter.title.toUpperCase();
         const nextGoal = state.followers < 100 ? 100 : state.followers < 1000 ? 1000 : 10000;
         $("goal-count").textContent = `Цель: ${fmt(nextGoal)} подписчиков`;
-        renderUpgrades();
+        renderHomeUpgrades();
+        renderSkillUpgrades();
+        renderGearUpgrades();
         $("profile-icon").src = portraitUrl(characters[state.character]);
       }
 
       function showSheet(id) {
+        closeSheets();
         $(id).hidden = false;
       }
 
       function closeSheets() {
         $("hero-sheet").hidden = true;
         $("studio-sheet").hidden = true;
+        $("home-sheet").hidden = true;
+        $("skills-sheet").hidden = true;
       }
 
       function popCoin() {
@@ -463,10 +564,12 @@
           return;
         }
         if (holding && state.energy > 0) {
-          state.energy = Math.max(0, state.energy - ENERGY_DRAIN_PER_SECOND * elapsed);
+          const drain = Math.max(5, ENERGY_DRAIN_PER_SECOND - (state.skills.resilience || 0));
+          state.energy = Math.max(0, state.energy - drain * elapsed);
           state.money += rate() * elapsed;
           state.views += 3 * elapsed;
-          state.followers += rate() * elapsed * .2;
+          const humorBonus = 1 + (state.skills.humor || 0) * .12;
+          state.followers += rate() * elapsed * .2 * humorBonus;
           popCoin();
           if (state.energy <= .05) {
             state.energy = 0;
@@ -480,7 +583,8 @@
           saveTimer += elapsed;
           if (saveTimer >= 2) { saveState(); saveTimer = 0; }
         } else if (state.energy < ENERGY_MAX) {
-          state.energy = Math.min(ENERGY_MAX, state.energy + ENERGY_REGEN_PER_SECOND * elapsed);
+          const regen = ENERGY_REGEN_PER_SECOND + (state.skills.empathy || 0) * 1.5;
+          state.energy = Math.min(ENERGY_MAX, state.energy + regen * elapsed);
           render();
         }
         requestAnimationFrame(tick);
@@ -503,7 +607,9 @@
         $("player").innerHTML = characterArt(characters[state.character], "game-character");
         $("loading-player").innerHTML = characterArt(characters[state.character], "loading-character");
         renderHeroOptions();
-        renderUpgrades();
+        renderHomeUpgrades();
+        renderSkillUpgrades();
+        renderGearUpgrades();
         render();
 
         setTimeout(() => {
@@ -552,9 +658,9 @@
       window.addEventListener("beforeunload", saveState);
       document.addEventListener("visibilitychange", () => { if (document.hidden) stopHolding(); });
 
-      $("home-button").addEventListener("click", closeSheets);
+      $("home-button").addEventListener("click", () => showSheet("home-sheet"));
       $("open-hero").addEventListener("click", () => showSheet("hero-sheet"));
-      $("hero-nav-button").addEventListener("click", () => showSheet("hero-sheet"));
+      $("skills-button").addEventListener("click", () => showSheet("skills-sheet"));
       $("studio-button").addEventListener("click", () => showSheet("studio-sheet"));
       document.querySelectorAll("[data-close]").forEach((close) => close.addEventListener("click", closeSheets));
       document.querySelectorAll(".sheet-backdrop").forEach((backdrop) => backdrop.addEventListener("click", (event) => {
@@ -566,13 +672,39 @@
         selectCharacter(Number(option.dataset.character));
         closeSheets();
       });
-      $("upgrade-list").addEventListener("click", (event) => {
-        const target = event.target.closest("[data-upgrade]");
+      $("home-upgrades").addEventListener("click", (event) => {
+        const target = event.target.closest("[data-home]");
         if (!target) return;
-        const item = upgrades.find((upgrade) => upgrade.id === target.dataset.upgrade);
-        if (!item || state.owned.includes(item.id) || state.money < item.cost) return;
+        const item = homeUpgrades.find((upgrade) => upgrade.id === target.dataset.home);
+        if (!item || state.home.includes(item.id) || state.money < item.cost) return;
         state.money -= item.cost;
-        state.owned.push(item.id);
+        state.home.push(item.id);
+        render();
+        saveState();
+      });
+      $("skill-upgrades").addEventListener("click", (event) => {
+        const target = event.target.closest("[data-skill]");
+        if (!target) return;
+        const skill = skills.find((item) => item.id === target.dataset.skill);
+        if (!skill) return;
+        const level = state.skills[skill.id] || 0;
+        const cost = 100 * (level + 1) * (level + 1);
+        if (level >= skill.max || state.money < cost) return;
+        state.money -= cost;
+        state.skills[skill.id] = level + 1;
+        render();
+        saveState();
+      });
+      $("gear-upgrades").addEventListener("click", (event) => {
+        const target = event.target.closest("[data-gear]");
+        if (!target) return;
+        const item = gear.find((upgrade) => upgrade.id === target.dataset.gear);
+        if (!item) return;
+        const level = state.gear[item.id] || 0;
+        const cost = item.cost[level + 1];
+        if (!cost || level >= item.max - 1 || state.money < cost) return;
+        state.money -= cost;
+        state.gear[item.id] = level + 1;
         render();
         saveState();
       });
