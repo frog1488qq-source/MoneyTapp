@@ -3,207 +3,389 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111522">
-  <title>С нуля — история блогера</title>
+  <meta name="theme-color" content="#10121b">
+  <title>С нуля — путь блогера</title>
   <style>
     :root {
       color-scheme: dark;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #111522;
-      color: #f7f7fb;
-      font-synthesis: none;
-      font-optical-sizing: auto;
-      --muted: #9da3b7;
-      --panel: #1b2030;
-      --line: #2b3144;
-      --lime: #c8f36a;
-      --violet: #9c8cff;
+      background: #10121b;
+      color: #f7f5ff;
+      --muted: #9a9bb0;
+      --lime: #d3ff72;
+      --violet: #a58bff;
+      --panel: rgba(26, 27, 40, .88);
+      --stroke: rgba(255, 255, 255, .09);
     }
 
     * { box-sizing: border-box; }
     body {
-      margin: 0;
       min-width: 320px;
       min-height: 100vh;
+      margin: 0;
       background:
-        radial-gradient(ellipse at 50% -18%, rgba(114, 94, 210, .22), transparent 55%),
-        #111522;
+        radial-gradient(ellipse at 50% -35%, rgba(114, 94, 210, .23), transparent 60%),
+        #10121b;
     }
     button { font: inherit; }
-    .app { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 28px 0 42px; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .app { width: min(100% - 36px, 1440px); margin: 0 auto; padding: 22px 0 42px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 17px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .brand-mark {
-      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px;
-      background: var(--lime); color: #182017; font-size: 22px;
+      display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px;
+      background: linear-gradient(145deg, #e0ff9b, #9dde41); color: #1b2611; font-size: 21px;
+      box-shadow: 0 7px 28px #b4f35b33;
     }
-    .brand-title { margin: 0; font-size: 16px; letter-spacing: -.02em; }
-    .brand-subtitle { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
-    .chapter-pill { border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; color: #d7d9e4; font-size: 12px; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr); gap: 18px; align-items: start; }
-    .panel { border: 1px solid var(--line); border-radius: 22px; background: rgba(27, 32, 48, .92); }
-    .main-panel { padding: clamp(20px, 4vw, 34px); overflow: hidden; }
-    .money-label, .eyebrow { color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
-    .money-row { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
-    .money { margin: 7px 0 0; font-size: clamp(38px, 8vw, 62px); line-height: 1; letter-spacing: -.07em; font-weight: 800; }
-    .income-chip { padding: 8px 11px; border: 1px solid rgba(200, 243, 106, .25); border-radius: 12px; color: var(--lime); font-size: 12px; white-space: nowrap; }
-    .story-card {
-      display: flex; gap: 15px; align-items: center; margin: 25px 0 22px; padding: 16px;
-      border: 1px solid #343952; border-radius: 17px;
-      background: linear-gradient(110deg, rgba(156, 140, 255, .13), rgba(156, 140, 255, .035));
+    .brand h1 { margin: 0; font-size: 16px; letter-spacing: -.03em; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .chapter-pill { padding: 9px 13px; border: 1px solid var(--stroke); border-radius: 999px; background: #ffffff08; color: #ded8ff; font-size: 11px; white-space: nowrap; }
+    .hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .hud-card { min-width: 0; padding: 12px 15px; border: 1px solid var(--stroke); border-radius: 16px; background: linear-gradient(145deg, #202132e8, #181a27e8); }
+    .hud-label { color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+    .hud-value { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; font-size: clamp(18px, 3vw, 25px); font-weight: 800; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hud-value small { color: var(--lime); font-size: 10px; font-weight: 650; letter-spacing: 0; }
+
+    .studio-shell { position: relative; padding: 8px; border: 1px solid #ffffff12; border-radius: 27px; background: linear-gradient(145deg, #28283b, #151722 48%, #242036); box-shadow: 0 30px 90px #0007; }
+    .studio {
+      position: relative; height: clamp(390px, 54vw, 610px); min-height: 390px; overflow: hidden;
+      isolation: isolate; border-radius: 20px; perspective: 1000px;
+      background:
+        radial-gradient(ellipse at 50% 77%, #f1a86d24, transparent 35%),
+        linear-gradient(180deg, #282847 0%, #474162 48%, #956b70 100%);
     }
-    .avatar { display: grid; place-items: center; flex: 0 0 56px; width: 56px; height: 56px; border-radius: 17px; background: #383151; font-size: 31px; }
-    .story-card h2 { margin: 0 0 5px; font-size: 15px; }
-    .story-card p { margin: 0; color: #b7bbca; font-size: 13px; line-height: 1.5; }
-    .energy-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
-    .energy-heading span:first-child { font-size: 13px; font-weight: 650; }
-    .energy-value { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-    .energy-track { height: 9px; overflow: hidden; border-radius: 99px; background: #30364a; }
-    .energy-fill { width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9b8cff, #c8a9ff); transition: width .12s linear; }
-    .energy-hint { min-height: 17px; margin: 8px 0 15px; color: var(--muted); font-size: 11px; }
-    .hold-button {
-      position: relative; display: grid; place-items: center; width: 100%; min-height: 128px; padding: 18px;
-      overflow: hidden; border: 1px solid rgba(200, 243, 106, .8); border-radius: 19px;
-      background: linear-gradient(135deg, #c8f36a, #a9de4d); color: #1b2511;
-      cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
-      transition: transform .12s, filter .12s, opacity .12s;
+    .studio::before {
+      position: absolute; z-index: -1; inset: 0; content: "";
+      background: linear-gradient(90deg, #0b0d17a8, transparent 17%, transparent 83%, #0b0d177a),
+        linear-gradient(180deg, #10121b66, transparent 42%, #11121c77);
+      pointer-events: none;
     }
-    .hold-button:hover { filter: brightness(1.05); }
-    .hold-button:active, .hold-button.is-holding { transform: scale(.985); filter: brightness(.92); }
-    .hold-button:disabled { cursor: not-allowed; opacity: .48; filter: grayscale(.5); }
-    .hold-button strong { display: block; font-size: 20px; letter-spacing: -.03em; }
-    .hold-button small { display: block; margin-top: 5px; color: #3b4c29; font-size: 12px; }
-    .tap-icon { margin-bottom: 4px; font-size: 25px; }
-    .below-button { display: flex; justify-content: space-between; gap: 12px; margin-top: 13px; color: var(--muted); font-size: 11px; }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
-    .stat { padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: #171c29; }
-    .stat span { display: block; color: var(--muted); font-size: 11px; }
-    .stat strong { display: block; margin-top: 5px; font-size: 17px; font-variant-numeric: tabular-nums; }
-    .side-panel { overflow: hidden; }
-    .section-heading { display: flex; justify-content: space-between; align-items: center; padding: 20px 20px 14px; }
-    .section-heading h2 { margin: 0; font-size: 15px; }
-    .section-heading span { color: var(--muted); font-size: 11px; }
-    .upgrade-list { display: grid; gap: 9px; padding: 0 14px 14px; }
+    .window {
+      position: absolute; top: 8%; right: 12%; width: clamp(125px, 24vw, 300px); height: 43%;
+      overflow: hidden; border: 7px solid #302c3f; border-radius: 9px;
+      background: linear-gradient(180deg, #3e497c, #e89a8a 75%, #ffcc9a);
+      box-shadow: 0 0 0 2px #dbb8a222, 0 20px 50px #17152366, inset 0 0 30px #fff2;
+      transform: rotateY(-5deg);
+    }
+    .window::before, .window::after { position: absolute; z-index: 3; content: ""; background: #332c40; }
+    .window::before { top: 0; bottom: 0; left: 49%; width: 5px; }
+    .window::after { top: 58%; right: 0; left: 0; height: 5px; }
+    .skyline { position: absolute; right: 0; bottom: 0; left: 0; height: 52%; display: flex; align-items: end; gap: 3px; padding: 0 5px; }
+    .building { flex: 1; min-width: 8px; height: var(--h); background: linear-gradient(90deg, #302f50, #4a4165); border-radius: 3px 3px 0 0; }
+    .building::after { display: block; width: 100%; height: 100%; content: ""; opacity: .7; background-image: repeating-linear-gradient(90deg, transparent 0 7px, #f8c679 8px 10px, transparent 11px 17px), repeating-linear-gradient(0deg, transparent 0 11px, #f8c679 12px 14px, transparent 15px 25px); }
+    .window-glow { position: absolute; z-index: 4; inset: 0; background: linear-gradient(135deg, #ffe4c522, transparent 45%); pointer-events: none; }
+    .wall-art { position: absolute; top: 12%; left: 10%; width: clamp(90px, 14vw, 150px); aspect-ratio: 1; display: grid; place-items: center; border: 8px solid #29263a; background: linear-gradient(145deg, #e59b8c, #b9788b 50%, #524a7d); box-shadow: 0 15px 28px #17132166; transform: rotate(-5deg) rotateY(8deg); }
+    .wall-art::before { content: "MAKE\nSOMETHING"; white-space: pre; color: #ffe4c9; font-size: clamp(10px, 1.4vw, 15px); line-height: 1.35; font-weight: 900; letter-spacing: .1em; text-align: center; transform: rotate(-9deg); }
+    .shelf { position: absolute; top: 47%; left: 6%; width: 27%; height: 12px; border-radius: 4px; background: linear-gradient(180deg, #c18b71, #654955); box-shadow: 0 12px 15px #16132077; transform: rotateY(13deg); }
+    .book { position: absolute; bottom: 10px; width: 18px; height: 40px; border-radius: 3px 3px 0 0; background: #a8c178; box-shadow: inset 4px 0 #ffffff22; }
+    .book.one { left: 14%; transform: rotate(-7deg); }
+    .book.two { left: 22%; height: 33px; background: #d58875; transform: rotate(4deg); }
+    .plant { position: absolute; bottom: 28%; left: 7%; width: 55px; height: 86px; filter: drop-shadow(0 10px 8px #1115); }
+    .plant .pot { position: absolute; bottom: 0; left: 12px; width: 34px; height: 31px; border-radius: 4px 4px 12px 12px; background: linear-gradient(90deg, #ba705e, #e39b76); }
+    .leaf { position: absolute; bottom: 23px; left: 24px; width: 17px; height: 42px; border-radius: 100% 0 100% 0; background: linear-gradient(130deg, #b8d276, #5f9270); transform-origin: bottom; }
+    .leaf.l1 { transform: rotate(-48deg); }
+    .leaf.l2 { height: 51px; transform: rotate(12deg); }
+    .leaf.l3 { height: 37px; transform: rotate(53deg); }
+
+    .floor {
+      position: absolute; right: -15%; bottom: -34%; left: -15%; height: 62%;
+      border-top: 2px solid #efba9560;
+      background-color: #543c50;
+      background-image: linear-gradient(90deg, #261e34 1px, transparent 1px), linear-gradient(#261e34 1px, transparent 1px), linear-gradient(180deg, #714b59, #322b42);
+      background-size: 105px 100%, 100% 61px, 100% 100%;
+      box-shadow: inset 0 25px 40px #18172577;
+      transform: rotateX(63deg);
+      transform-origin: top center;
+    }
+    .rug { position: absolute; z-index: 0; bottom: 10%; left: 25%; width: 51%; height: 22%; border: 1px solid #e1b5b633; border-radius: 50%; background: radial-gradient(ellipse, #b77c7b66, #4b3b58aa 70%); transform: rotateX(65deg); }
+
+    .desk {
+      position: absolute; z-index: 3; right: 14%; bottom: 12%; left: 14%; height: 18%;
+      border: 1px solid #f5bc8e66; border-radius: 11px 11px 4px 4px;
+      background: linear-gradient(180deg, #bc826e, #724d5c 25%, #422f43 100%);
+      box-shadow: 0 28px 30px #13111c99, inset 0 4px #f7c19a55;
+      transform: rotateX(7deg);
+    }
+    .desk::before { position: absolute; top: 100%; right: 5%; left: 5%; height: 30px; content: ""; background: linear-gradient(180deg, #51384a, #302637); clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%); }
+    .desk-top { position: absolute; z-index: 4; right: 12%; bottom: 29%; left: 12%; height: 13px; border-radius: 50%; background: #ffc99866; filter: blur(13px); }
+    .monitor {
+      position: absolute; z-index: 5; right: 22%; bottom: 29%; width: clamp(76px, 13vw, 145px); aspect-ratio: 1.45;
+      border: 7px solid #242533; border-radius: 8px; background: linear-gradient(145deg, #323858, #151928);
+      box-shadow: 0 0 26px #8f8bff3a, inset 0 0 14px #9caaff1a;
+      transform: rotateY(-7deg) rotateX(-4deg);
+    }
+    .monitor::before { position: absolute; right: 20%; bottom: -12px; left: 20%; height: 7px; content: ""; background: #343241; }
+    .monitor::after { position: absolute; inset: 11px; content: ""; border-radius: 3px; background: repeating-linear-gradient(0deg, transparent 0 6px, #a4aaff16 7px 8px), linear-gradient(135deg, #4a3e6e, #172538 70%); }
+    .monitor-light { position: absolute; z-index: -1; right: 10%; bottom: 20%; width: 35%; height: 38%; background: #899aff; filter: blur(40px); opacity: .17; }
+    .mug { position: absolute; z-index: 6; right: 13%; bottom: 31%; width: 24px; height: 28px; border-radius: 4px 4px 9px 9px; background: linear-gradient(90deg, #f0c77d, #d69469); box-shadow: 0 3px #915b57; }
+    .mug::after { position: absolute; top: 5px; right: -8px; width: 11px; height: 14px; content: ""; border: 3px solid #d69469; border-left: 0; border-radius: 0 8px 8px 0; }
+    .mug-steam { position: absolute; z-index: 5; right: 13.5%; bottom: 40%; width: 18px; height: 30px; opacity: .6; border-left: 2px solid #fff9; border-radius: 50%; transform: rotate(15deg); animation: steam 3s ease-in-out infinite; }
+
+    .ring-light {
+      position: absolute; z-index: 5; bottom: 29%; left: 22%; width: clamp(72px, 13vw, 130px); aspect-ratio: 1;
+      border: clamp(5px, .7vw, 8px) solid #fbf1d8; border-radius: 50%;
+      box-shadow: 0 0 12px #fff8, 0 0 38px #ffd9a688, 0 0 110px #fba78d4d;
+      transform: rotateY(-17deg) rotateX(4deg);
+      transition: box-shadow .25s, filter .25s;
+    }
+    .ring-light::before { position: absolute; bottom: -74%; left: 47%; width: 6px; height: 72%; content: ""; border-radius: 5px; background: linear-gradient(90deg, #454252, #a39baa, #34313e); }
+    .ring-light::after { position: absolute; bottom: -77%; left: 18%; width: 62%; height: 7px; content: ""; border-radius: 6px; background: #55505f; }
+    .live .ring-light { box-shadow: 0 0 18px #fff, 0 0 60px #fff2aadd, 0 0 150px #ff9a8b99; filter: brightness(1.3); }
+
+    .character-wrap { position: absolute; z-index: 4; bottom: 21%; left: 50%; width: clamp(145px, 25vw, 250px); transform: translateX(-50%); transform-style: preserve-3d; }
+    .character { position: relative; z-index: 1; display: block; width: 100%; }
+    .character-art { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 17px 17px #17121e66); transform-origin: 50% 90%; animation: idle 3s ease-in-out infinite; }
+    .live .character-art { animation: filming .75s ease-in-out infinite alternate; }
+    .character-shadow { position: absolute; right: 7%; bottom: -2%; left: 7%; height: 14%; border-radius: 50%; background: #191523aa; filter: blur(13px); transform: rotateX(65deg); }
+    .camera-phone { position: absolute; z-index: 6; top: 55%; left: 57%; width: 34px; height: 50px; border: 4px solid #292733; border-radius: 8px; background: linear-gradient(145deg, #a3a6cd, #383553); box-shadow: 0 0 18px #f7e3bb88; transform: rotate(10deg); }
+    .camera-phone::before { position: absolute; top: 3px; left: 50%; width: 5px; height: 5px; content: ""; border-radius: 50%; background: #161720; transform: translateX(-50%); }
+    .camera-phone::after { position: absolute; top: 50%; left: 50%; width: 15px; height: 15px; content: ""; border: 2px solid #252536; border-radius: 50%; background: #8395b8; transform: translate(-50%, -50%); }
+    .live .camera-phone { animation: phoneGlow .7s ease-in-out infinite alternate; }
+
+    .recording {
+      position: absolute; z-index: 8; top: 18px; left: 18px; display: flex; align-items: center; gap: 7px;
+      padding: 8px 11px; border: 1px solid #ffffff24; border-radius: 99px; background: #171622bb;
+      color: #ece9fa; font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; backdrop-filter: blur(10px);
+    }
+    .record-dot { width: 8px; height: 8px; border-radius: 50%; background: #8c8a9b; }
+    .live .record-dot { background: #ff657b; box-shadow: 0 0 12px #ff657b; animation: blink .8s infinite; }
+    .live .recording-label::after { content: " · REC"; color: #ff8090; }
+    .live-bubble {
+      position: absolute; z-index: 7; top: 19px; right: 18px; padding: 9px 12px; border: 1px solid #ffffff1f;
+      border-radius: 13px; background: #171622bb; color: #fff; font-size: 11px; backdrop-filter: blur(8px);
+    }
+    .live-bubble strong { color: #ff91a1; }
+    .viewer-count { margin-left: 6px; color: #c4c0d3; }
+    .floating-reactions { position: absolute; z-index: 7; right: 13%; bottom: 32%; display: grid; gap: 10px; font-size: 22px; opacity: 0; pointer-events: none; }
+    .live .floating-reactions { opacity: 1; }
+    .floating-reactions span { animation: float-up 2s ease-in-out infinite; }
+    .floating-reactions span:nth-child(2) { animation-delay: .6s; }
+    .floating-reactions span:nth-child(3) { animation-delay: 1.2s; }
+    .scene-caption {
+      position: absolute; z-index: 7; right: 18px; bottom: 17px; max-width: min(430px, 55%);
+      padding: 10px 13px; border: 1px solid #ffffff20; border-radius: 14px; background: #171622b8;
+      backdrop-filter: blur(10px);
+    }
+    .scene-caption strong { display: block; font-size: 12px; }
+    .scene-caption span { display: block; margin-top: 3px; color: #c1bdce; font-size: 10px; line-height: 1.4; }
+    .change-look {
+      position: absolute; z-index: 9; bottom: 17px; left: 18px; padding: 9px 12px;
+      border: 1px solid #ffffff28; border-radius: 12px; background: #171622b8; color: #f5f0ff; cursor: pointer; backdrop-filter: blur(8px);
+      font-size: 11px; transition: background .15s, transform .15s;
+    }
+    .change-look:hover { background: #403751; transform: translateY(-2px); }
+    .coin-pop {
+      position: absolute; z-index: 10; left: 50%; color: var(--lime); font-size: 17px; font-weight: 850;
+      text-shadow: 0 3px 14px #19200c; pointer-events: none; animation: coin-rise 1s ease-out forwards;
+    }
+
+    .game-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; margin-top: 13px; }
+    .energy-box { padding: 13px 15px; border: 1px solid var(--stroke); border-radius: 17px; background: var(--panel); }
+    .energy-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; font-size: 11px; }
+    .energy-top strong { font-size: 12px; }
+    .energy-top span { color: #c6c1d5; font-variant-numeric: tabular-nums; }
+    .energy-track { height: 10px; overflow: hidden; border-radius: 99px; background: #343348; }
+    .energy-fill { width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8f71ff, #d4a2ff); box-shadow: 0 0 14px #b292ff88; transition: width .12s linear; }
+    .energy-foot { margin-top: 7px; color: var(--muted); font-size: 10px; }
+    .record-button {
+      display: flex; align-items: center; justify-content: center; gap: 11px; min-width: 245px; min-height: 66px; padding: 12px 22px;
+      border: 1px solid #e5ff9b; border-radius: 17px; background: linear-gradient(135deg, #ddff88, #a9e34c);
+      color: #1a2511; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+      box-shadow: 0 8px 26px #b6ef5735, inset 0 1px #fff9; transition: transform .12s, filter .15s, opacity .15s;
+    }
+    .record-button:hover { filter: brightness(1.05); }
+    .record-button:active, .record-button.is-holding { transform: translateY(2px) scale(.985); filter: brightness(.91); box-shadow: 0 3px 10px #b6ef5730; }
+    .record-button:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.6); }
+    .record-icon { font-size: 23px; }
+    .record-button strong { display: block; font-size: 14px; }
+    .record-button small { display: block; margin-top: 3px; color: #465332; font-size: 10px; text-align: left; }
+
+    .below-scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .74fr); gap: 14px; margin-top: 14px; }
+    .panel { overflow: hidden; border: 1px solid var(--stroke); border-radius: 19px; background: var(--panel); backdrop-filter: blur(12px); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 18px 12px; }
+    .panel-head h2 { margin: 0; font-size: 14px; letter-spacing: -.02em; }
+    .panel-head span { color: var(--muted); font-size: 10px; }
+    .upgrade-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 0 12px 12px; }
     .upgrade {
-      display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 11px;
-      width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 15px;
-      background: #171c29; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s;
+      display: grid; grid-template-columns: 39px minmax(0, 1fr) auto; align-items: center; gap: 9px;
+      width: 100%; min-width: 0; padding: 10px; border: 1px solid #ffffff0f; border-radius: 14px;
+      background: #171824; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s;
     }
-    .upgrade:hover:not(:disabled) { border-color: #676084; background: #1d2232; }
-    .upgrade:disabled { cursor: not-allowed; opacity: .48; }
-    .upgrade-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #29263a; font-size: 21px; }
-    .upgrade-name { display: block; font-size: 12px; font-weight: 700; }
-    .upgrade-description { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.35; }
-    .upgrade-cost { color: var(--lime); font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .loan-card { margin: 0 14px 14px; padding: 15px; border-radius: 16px; background: #242132; }
-    .loan-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-    .loan-top strong { font-size: 13px; }
-    .loan-amount { color: #ffbf78; font-size: 12px; font-weight: 700; }
-    .loan-card p { margin: 7px 0 12px; color: var(--muted); font-size: 11px; line-height: 1.5; }
-    .repay-button { width: 100%; padding: 10px; border: 1px solid #504456; border-radius: 11px; background: #332b3b; color: #f1d8ff; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .repay-button:disabled { opacity: .45; cursor: not-allowed; }
-    .progress-card { margin: 0 14px 14px; padding: 15px; border: 1px solid var(--line); border-radius: 16px; }
-    .progress-top { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; }
-    .progress-top span:last-child { color: var(--muted); }
-    .progress-track { height: 6px; margin-top: 10px; border-radius: 99px; background: #30364a; overflow: hidden; }
-    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--violet); transition: width .2s; }
-    .toast { position: fixed; right: 18px; bottom: 18px; max-width: min(360px, calc(100vw - 36px)); padding: 13px 16px; border: 1px solid #4d5267; border-radius: 14px; background: #252a3b; color: #f7f7fb; font-size: 13px; box-shadow: 0 12px 40px #0006; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; }
+    .upgrade:hover:not(:disabled) { transform: translateY(-2px); border-color: #a68eff66; background: #242337; }
+    .upgrade:disabled { opacity: .48; cursor: not-allowed; }
+    .upgrade-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid #ffffff0b; border-radius: 12px; background: linear-gradient(145deg, #343044, #242335); font-size: 19px; }
+    .upgrade-name { display: block; overflow: hidden; font-size: 10px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+    .upgrade-description { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; line-height: 1.3; }
+    .upgrade-cost { color: var(--lime); font-size: 9px; font-weight: 750; white-space: nowrap; }
+    .side-stack { display: grid; gap: 14px; align-content: start; }
+    .story-card { position: relative; display: flex; gap: 12px; align-items: center; padding: 16px 18px; }
+    .story-avatar { display: grid; flex: 0 0 43px; width: 43px; height: 43px; place-items: center; border: 1px solid #ffffff14; border-radius: 14px; background: linear-gradient(145deg, #4a3c6b, #282538); font-size: 21px; }
+    .story-card h2 { margin: 0 0 4px; font-size: 12px; }
+    .story-card p { margin: 0; color: #b7b3c5; font-size: 10px; line-height: 1.45; }
+    .loan-card { padding: 0 16px 15px; }
+    .loan-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--stroke); }
+    .loan-line strong { font-size: 11px; }
+    .loan-line span { color: #ffca8a; font-size: 11px; font-weight: 750; }
+    .loan-card p { margin: 7px 0 10px; color: var(--muted); font-size: 10px; }
+    .repay-button { width: 100%; padding: 9px 10px; border: 1px solid #a68eff3b; border-radius: 11px; background: #a68eff14; color: #e1d7ff; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .repay-button:disabled { opacity: .42; cursor: not-allowed; }
+    .goal { padding: 13px 16px; }
+    .goal-top { display: flex; justify-content: space-between; gap: 10px; font-size: 10px; }
+    .goal-top span:last-child { color: var(--muted); }
+    .goal-track { height: 6px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: #353346; }
+    .goal-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9d7cff, #e49cf3); transition: width .2s; }
+    .toast { position: fixed; z-index: 20; right: 18px; bottom: 18px; max-width: min(360px, calc(100vw - 36px)); padding: 13px 16px; border: 1px solid #665b79; border-radius: 14px; background: #252338; box-shadow: 0 12px 40px #0008; color: #fff; font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(10px); transition: .2s; }
     .toast.visible { opacity: 1; transform: translateY(0); }
-    footer { margin-top: 18px; color: #747b91; font-size: 10px; text-align: center; }
-    @media (max-width: 720px) {
-      .app { width: min(100% - 22px, 520px); padding-top: 16px; }
-      header { margin-bottom: 15px; }
-      .layout { grid-template-columns: 1fr; gap: 13px; }
-      .main-panel { padding: 20px; }
-      .hold-button { min-height: 112px; }
-      .chapter-pill { font-size: 10px; padding: 8px 10px; }
+    footer { padding-top: 18px; color: #747487; font-size: 10px; text-align: center; }
+
+    @keyframes idle { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+    @keyframes filming { from { transform: translateY(0) rotate(-2deg) scale(1); } to { transform: translateY(-5px) rotate(1.5deg) scale(1.015); } }
+    @keyframes blink { 50% { opacity: .38; } }
+    @keyframes float-up { 0% { opacity: 0; transform: translateY(24px) scale(.6) rotate(-12deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-55px) scale(1.15) rotate(12deg); } }
+    @keyframes coin-rise { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.7); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -62px) scale(1.15); } }
+    @keyframes phoneGlow { to { box-shadow: 0 0 32px #fff4ad; } }
+    @keyframes steam { 50% { transform: translateY(-6px) rotate(-10deg); opacity: .2; } }
+
+    @media (max-width: 780px) {
+      .app { width: min(100% - 22px, 620px); padding-top: 13px; }
+      .topbar { margin-bottom: 12px; }
+      .chapter-pill { max-width: 48%; overflow: hidden; font-size: 9px; text-overflow: ellipsis; }
+      .hud { gap: 7px; margin-bottom: 10px; }
+      .hud-card { padding: 10px 11px; border-radius: 13px; }
+      .hud-label { font-size: 8px; }
+      .studio-shell { padding: 5px; border-radius: 21px; }
+      .studio { height: clamp(410px, 112vw, 560px); min-height: 410px; border-radius: 16px; }
+      .window { top: 9%; right: 7%; width: 39%; height: 37%; }
+      .wall-art { top: 12%; left: 6%; width: 22%; border-width: 5px; }
+      .shelf { top: 47%; left: 4%; width: 31%; }
+      .plant { left: 3%; transform: scale(.8); transform-origin: bottom left; }
+      .desk { right: 7%; bottom: 12%; left: 7%; height: 15%; }
+      .ring-light { bottom: 28%; left: 13%; width: 21%; }
+      .character-wrap { bottom: 20%; width: clamp(160px, 43vw, 230px); }
+      .monitor { right: 15%; bottom: 26%; }
+      .mug { right: 9%; bottom: 27%; }
+      .mug-steam { right: 10%; bottom: 35%; }
+      .recording { top: 11px; left: 11px; padding: 7px 9px; font-size: 8px; }
+      .live-bubble { top: 11px; right: 10px; padding: 7px 9px; font-size: 9px; }
+      .scene-caption { right: 10px; bottom: 11px; max-width: 53%; padding: 8px 9px; }
+      .scene-caption strong { font-size: 10px; }
+      .scene-caption span { font-size: 8px; }
+      .change-look { bottom: 11px; left: 10px; padding: 8px 9px; font-size: 9px; }
+      .game-controls { grid-template-columns: 1fr; gap: 8px; margin-top: 9px; }
+      .record-button { grid-row: 1; min-width: 0; min-height: 57px; }
+      .record-button strong, .record-button small { text-align: center; }
+      .energy-box { grid-row: 2; padding: 11px 13px; }
+      .below-scene { grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+      .side-stack { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .story-card { align-items: flex-start; }
+      .loan-card { grid-column: 1 / -1; }
+      .goal { grid-column: 1 / -1; }
+    }
+    @media (max-width: 420px) {
+      .brand-mark { width: 37px; height: 37px; }
+      .brand h1 { font-size: 14px; }
+      .brand p { font-size: 9px; }
+      .chapter-pill { padding: 7px 8px; }
+      .hud-card { padding: 9px 8px; }
+      .hud-value { font-size: 17px; }
+      .hud-value small { font-size: 8px; }
+      .studio { height: 420px; }
+      .character-wrap { bottom: 21%; width: 175px; }
+      .camera-phone { width: 28px; height: 43px; }
+      .upgrade-list { grid-template-columns: 1fr; }
+      .side-stack { grid-template-columns: 1fr; }
+      .story-card, .loan-card, .goal { grid-column: auto; }
+      .below-button { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
 </head>
 <body>
   <main class="app">
-    <header>
+    <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">↗</div>
-        <div>
-          <h1 class="brand-title">С нуля</h1>
-          <p class="brand-subtitle">маленький блог, большая мечта</p>
-        </div>
+        <div><h1>С нуля</h1><p>собери свою историю</p></div>
       </div>
       <div class="chapter-pill" id="chapter-pill">Глава 1 · Первый ролик</div>
     </header>
 
-    <div class="layout">
-      <section class="panel main-panel" aria-label="Заработок и энергия">
-        <div class="money-row">
-          <div>
-            <div class="money-label">На счету</div>
-            <div class="money" id="money">0 ₽</div>
-          </div>
-          <div class="income-chip" id="income">+10 ₽/сек</div>
-        </div>
+    <section class="hud" aria-label="Статистика блога">
+      <div class="hud-card"><div class="hud-label">Баланс</div><div class="hud-value"><span id="money">0 ₽</span><small id="income">+10 ₽/сек</small></div></div>
+      <div class="hud-card"><div class="hud-label">Подписчики</div><div class="hud-value"><span id="followers">0</span><small>↗ аудитория</small></div></div>
+      <div class="hud-card"><div class="hud-label">Просмотры</div><div class="hud-value"><span id="views">0</span><small>◉ онлайн</small></div></div>
+    </section>
 
-        <div class="story-card">
-          <div class="avatar" id="avatar" aria-hidden="true">📱</div>
-          <div>
-            <h2 id="story-title">Начинаем с телефона</h2>
-            <p id="story-text">Денег почти нет, зато есть идея. Друг одолжил на первый ролик — теперь пора доказать, что всё было не зря.</p>
-          </div>
+    <section class="studio-shell" aria-label="Твоя комната для съёмок">
+      <div class="studio" id="studio">
+        <div class="window" aria-hidden="true">
+          <div class="skyline">
+            <i class="building" style="--h:53%"></i><i class="building" style="--h:78%"></i><i class="building" style="--h:61%"></i>
+            <i class="building" style="--h:91%"></i><i class="building" style="--h:69%"></i><i class="building" style="--h:84%"></i>
+            <i class="building" style="--h:56%"></i><i class="building" style="--h:73%"></i><i class="building" style="--h:48%"></i>
+          </div><div class="window-glow"></div>
         </div>
+        <div class="wall-art" aria-hidden="true"></div>
+        <div class="shelf" aria-hidden="true"><i class="book one"></i><i class="book two"></i></div>
+        <div class="plant" aria-hidden="true"><i class="leaf l1"></i><i class="leaf l2"></i><i class="leaf l3"></i><i class="pot"></i></div>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="rug" aria-hidden="true"></div>
+        <div class="monitor-light" aria-hidden="true"></div>
+        <div class="ring-light" aria-hidden="true"></div>
+        <div class="character-wrap">
+          <div class="character-shadow" aria-hidden="true"></div>
+          <div class="character" id="character" aria-label="Твой персонаж"></div>
+          <div class="camera-phone" aria-hidden="true"></div>
+        </div>
+        <div class="desk-top" aria-hidden="true"></div>
+        <div class="desk" aria-hidden="true"></div>
+        <div class="monitor" aria-hidden="true"></div>
+        <div class="mug" aria-hidden="true"></div>
+        <div class="mug-steam" aria-hidden="true"></div>
+        <div class="recording"><i class="record-dot"></i><span class="recording-label">Студия</span></div>
+        <div class="live-bubble">📡 <strong id="broadcast-status">КАМЕРА</strong><span class="viewer-count" id="viewer-count">0 смотрят</span></div>
+        <div class="floating-reactions" aria-hidden="true"><span>💜</span><span>✨</span><span>❤️</span></div>
+        <button class="change-look" id="change-look" type="button">🎲 Другой герой</button>
+        <div class="scene-caption"><strong id="scene-title">Первый ролик</strong><span id="scene-description">Старый телефон, лампа и большая мечта</span></div>
+        <div id="coin-layer" aria-hidden="true"></div>
+      </div>
+    </section>
 
-        <div class="energy-heading">
-          <span>⚡ Энергия</span>
-          <span class="energy-value" id="energy-value">100 / 100</span>
-        </div>
-        <div class="energy-track" role="progressbar" aria-label="Энергия" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-          <div class="energy-fill" id="energy-fill"></div>
-        </div>
-        <p class="energy-hint" id="energy-hint">Энергия восстанавливается, пока ты отдыхаешь.</p>
+    <section class="game-controls" aria-label="Съёмка и энергия">
+      <div class="energy-box">
+        <div class="energy-top"><strong>⚡ Энергия съёмки</strong><span id="energy-value">100 / 100</span></div>
+        <div class="energy-track" role="progressbar" aria-label="Энергия" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="energy-fill" id="energy-fill"></div></div>
+        <div class="energy-foot" id="energy-hint">Удерживай съёмку, отпусти — энергия восстановится</div>
+      </div>
+      <button class="record-button" id="earn-button" type="button" aria-label="Удерживай, чтобы снимать и зарабатывать">
+        <span class="record-icon" aria-hidden="true">⏺</span><span><strong>Удерживай и снимай</strong><small>деньги капают, пока есть энергия</small></span>
+      </button>
+    </section>
 
-        <button class="hold-button" id="earn-button" type="button" aria-label="Удерживай, чтобы зарабатывать">
-          <span>
-            <span class="tap-icon" aria-hidden="true">✦</span>
-            <strong>Зажми и снимай!</strong>
-            <small>Удерживай кнопку — деньги будут капать</small>
-          </span>
-        </button>
-        <div class="below-button">
-          <span>Не отпускай, пока есть энергия</span>
-          <span>Энергия: −10/сек · восстановление: +6/сек</span>
-        </div>
-
-        <div class="stats">
-          <div class="stat"><span>Подписчики</span><strong id="followers">0</strong></div>
-          <div class="stat"><span>Просмотры</span><strong id="views">0</strong></div>
-        </div>
-      </section>
-
-      <aside class="panel side-panel" aria-label="Развитие блога">
-        <div class="section-heading">
-          <h2>Прокачка блога</h2>
-          <span>помогает зарабатывать</span>
-        </div>
+    <section class="below-scene">
+      <section class="panel">
+        <div class="panel-head"><h2>🎒 Обустройство студии</h2><span>улучшай свою съёмку</span></div>
         <div class="upgrade-list" id="upgrade-list"></div>
-
-        <section class="loan-card">
-          <div class="loan-top">
-            <strong>🤝 Долг другу</strong>
-            <span class="loan-amount" id="loan-amount">500 ₽</span>
-          </div>
-          <p id="loan-text">Друг поверил в тебя и дал денег на старт. Верни долг, когда раскрутишься.</p>
+      </section>
+      <div class="side-stack">
+        <section class="panel story-card">
+          <div class="story-avatar" id="story-avatar" aria-hidden="true">🎬</div>
+          <div><h2 id="story-title">Начинаем с телефона</h2><p id="story-text">Денег почти нет, зато есть идея. Друг одолжил на первый ролик — докажи, что всё было не зря.</p></div>
+        </section>
+        <section class="panel loan-card">
+          <div class="loan-line"><strong>🤝 Долг другу</strong><span id="loan-amount">500 ₽</span></div>
+          <p>Друг поверил в тебя и помог со стартом. Верни долг частями.</p>
           <button class="repay-button" id="repay-button" type="button">Вернуть 100 ₽ другу</button>
         </section>
-
-        <section class="progress-card">
-          <div class="progress-top">
-            <strong id="goal-title">Цель: первые 100 подписчиков</strong>
-            <span id="goal-count">0 / 100</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <section class="panel goal">
+          <div class="goal-top"><strong id="goal-title">Цель: первые 100 подписчиков</strong><span id="goal-count">0 / 100</span></div>
+          <div class="goal-track"><div class="goal-fill" id="progress-fill"></div></div>
         </section>
-      </aside>
-    </div>
-    <footer>Прогресс сохраняется автоматически на этом устройстве</footer>
+      </div>
+    </section>
+    <footer>Прогресс сохраняется автоматически · 🎲 Персонаж выбирается случайно</footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -214,32 +396,39 @@
       const ENERGY_REGEN_PER_SECOND = 6;
       const SAVE_KEY = "snulya-blogger-save-v1";
       const upgrades = [
-        { id: "ring", name: "Кольцевая лампа", icon: "💡", description: "+5 ₽ за секунду съёмки", cost: 80, rate: 5, followers: 8 },
-        { id: "mic", name: "Петличный микрофон", icon: "🎙️", description: "+18 ₽ за секунду съёмки", cost: 450, rate: 18, followers: 30 },
-        { id: "camera", name: "Камера получше", icon: "📷", description: "+60 ₽ за секунду съёмки", cost: 1600, rate: 60, followers: 100 },
-        { id: "editor", name: "Монтажёр", icon: "✂️", description: "+180 ₽ за секунду съёмки", cost: 6000, rate: 180, followers: 350 }
+        { id: "ring", name: "Кольцевая лампа", icon: "💡", description: "+5 ₽ за секунду съёмки", cost: 80, rate: 5 },
+        { id: "mic", name: "Петличный микрофон", icon: "🎙️", description: "+18 ₽ за секунду съёмки", cost: 450, rate: 18 },
+        { id: "camera", name: "Камера получше", icon: "📷", description: "+60 ₽ за секунду съёмки", cost: 1600, rate: 60 },
+        { id: "editor", name: "Монтажёр", icon: "✂️", description: "+180 ₽ за секунду съёмки", cost: 6000, rate: 180 }
       ];
       const chapters = [
-        { at: 0, title: "Начинаем с телефона", text: "Денег почти нет, зато есть идея. Друг одолжил на первый ролик — теперь пора доказать, что всё было не зря.", avatar: "📱", label: "Глава 1 · Первый ролик" },
-        { at: 100, title: "Первый отклик!", text: "Кто-то досмотрел ролик до конца и подписался. Мелочь? Для тебя — целая причина не сдаваться.", avatar: "✨", label: "Глава 2 · Первые зрители" },
-        { at: 1000, title: "Уже похоже на блог", text: "Просмотры растут, друзья делятся видео. Теперь можно снимать чаще и возвращать долг.", avatar: "🎬", label: "Глава 3 · Своя аудитория" },
-        { at: 10000, title: "Тебя узнают", text: "Блог стал настоящей работой. Но впереди ещё куча идей и новые вершины.", avatar: "🌟", label: "Глава 4 · На подъёме" }
+        { at: 0, title: "Начинаем с телефона", text: "Денег почти нет, зато есть идея. Друг одолжил на первый ролик — теперь пора доказать, что всё было не зря.", avatar: "🎬", label: "Глава 1 · Первый ролик", scene: "Первый ролик", detail: "Старый телефон, лампа и большая мечта" },
+        { at: 100, title: "Первый отклик!", text: "Кто-то досмотрел ролик до конца и подписался. Мелочь? Для тебя — целая причина не сдаваться.", avatar: "✨", label: "Глава 2 · Первые зрители", scene: "Зрители уже здесь", detail: "В чате появляются первые сердечки" },
+        { at: 1000, title: "Уже похоже на блог", text: "Просмотры растут, друзья делятся видео. Теперь можно снимать чаще и возвращать долг.", avatar: "🎥", label: "Глава 3 · Своя аудитория", scene: "Твоя студия растёт", detail: "Новые гаджеты — новые возможности" },
+        { at: 10000, title: "Тебя узнают", text: "Блог стал настоящей работой. Но впереди ещё куча идей и новые вершины.", avatar: "🌟", label: "Глава 4 · На подъёме", scene: "Настоящий хит!", detail: "Ты превратил мечту в настоящее дело" }
       ];
-      const initialState = {
-        money: 0, energy: ENERGY_MAX, followers: 0, views: 0, debt: 500,
-        owned: [], chapter: 0
-      };
+      const characters = [
+        { name: "Артём", skin: "#e9ae83", hair: "#39272b", hoodie: "#78a7b5", accent: "#d48b78", style: 0 },
+        { name: "Мира", skin: "#f0c49f", hair: "#67405c", hoodie: "#a988d7", accent: "#ef9aaa", style: 1 },
+        { name: "Даня", skin: "#c98562", hair: "#27252b", hoodie: "#d58a57", accent: "#e1c47b", style: 2 },
+        { name: "Лея", skin: "#dca27f", hair: "#28243a", hoodie: "#78a786", accent: "#e69c88", style: 3 },
+        { name: "Саша", skin: "#f0c8a5", hair: "#b97943", hoodie: "#748ed0", accent: "#d6a05e", style: 4 },
+        { name: "Рома", skin: "#aa7059", hair: "#252229", hoodie: "#bd7181", accent: "#e4bd8e", style: 5 }
+      ];
+      const initialState = { money: 0, energy: ENERGY_MAX, followers: 0, views: 0, debt: 500, owned: [], chapter: 0, character: Math.floor(Math.random() * characters.length) };
       let state = loadState();
       let holding = false;
       let lastTick = performance.now();
       let saveTimer = 0;
       let toastTimer = 0;
+      let lastPop = 0;
 
       const $ = (id) => document.getElementById(id);
       const moneyNode = $("money");
       const energyFill = $("energy-fill");
       const energyBar = energyFill.parentElement;
       const button = $("earn-button");
+      const studio = $("studio");
       const fmt = (n) => Math.floor(n).toLocaleString("ru-RU");
 
       function loadState() {
@@ -254,7 +443,8 @@
             views: Math.max(0, Number(saved.views) || 0),
             debt: Math.max(0, Number(saved.debt) || 0),
             owned: Array.isArray(saved.owned) ? saved.owned.filter((id) => upgrades.some((item) => item.id === id)) : [],
-            chapter: Math.min(chapters.length - 1, Math.max(0, Number(saved.chapter) || 0))
+            chapter: Math.min(chapters.length - 1, Math.max(0, Number(saved.chapter) || 0)),
+            character: Number.isInteger(saved.character) && characters[saved.character] ? saved.character : Math.floor(Math.random() * characters.length)
           };
         } catch (error) {
           console.warn("Не удалось загрузить сохранение:", error);
@@ -274,14 +464,61 @@
         return 10 + upgrades.reduce((sum, item) => sum + (state.owned.includes(item.id) ? item.rate : 0), 0);
       }
 
+      function hairShape(style, color) {
+        const shapes = [
+          `<path d="M66 112c-12-53 12-91 62-93 49-2 80 31 69 91l-19 18-99-2z" fill="${color}"/><path d="M73 80c18-35 42-49 74-43 18 3 35 15 47 35-30-13-55-19-78-11-17 6-29 17-44 34z" fill="${color}"/>`,
+          `<path d="M61 111c-15-52 3-99 61-104 51-5 89 34 78 96l-5 55-16-5 3-67c-17 15-35 19-51 17-20-2-36-14-50-30l1 79-17 6z" fill="${color}"/><path d="M73 67c26-42 77-46 114-9-33-10-66-7-114 9z" fill="${color}"/>`,
+          `<path d="M66 113c-11-60 15-96 67-96 49 0 73 35 64 92l-20 8c0-32-7-51-21-66-19 18-47 24-85 20l5 47z" fill="${color}"/><path d="M85 45c18-28 59-42 89-21l-10 34c-25-14-50-18-79-13z" fill="${color}"/>`,
+          `<path d="M61 111c-11-54 9-91 63-96 52-5 85 34 74 94l-13 22-18-17c11-30 6-55-10-73-20 25-43 39-83 40l2 42-14 8z" fill="${color}"/><path d="M74 63c20-39 70-52 105-27-33 1-59 13-84 37z" fill="${color}"/>`,
+          `<path d="M66 111c-14-49 8-89 59-96 50-7 82 25 76 81-16-11-27-27-32-48-20 22-46 35-88 38l4 38-18 9z" fill="${color}"/><path d="M73 60c27-39 73-47 111-23-35-3-69 8-111 23z" fill="${color}"/>`,
+          `<path d="M63 111c-10-57 12-92 67-94 53-2 77 35 66 91l-18 18-8-50c-26 13-56 17-91 11l1 40-15 10z" fill="${color}"/><path d="M71 47c24-30 70-41 104-18l-17 30c-28-10-54-12-87-12z" fill="${color}"/>`
+        ];
+        return shapes[style];
+      }
+
+      function renderCharacter() {
+        const person = characters[state.character];
+        $("character").innerHTML = `<svg class="character-art" viewBox="0 0 280 450" role="img" aria-label="${person.name}, начинающий блогер" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${person.accent}"/><stop offset=".45" stop-color="${person.hoodie}"/><stop offset="1" stop-color="#34364c"/></linearGradient>
+            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0bd"/><stop offset="1" stop-color="${person.skin}"/></linearGradient>
+            <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${person.accent}"/><stop offset=".25" stop-color="${person.hair}"/><stop offset="1" stop-color="${person.hair}"/></linearGradient>
+          </defs>
+          <ellipse cx="142" cy="431" rx="92" ry="15" fill="#171522" opacity=".22"/>
+          <path d="M72 253c14-25 34-37 67-39 41-3 72 14 84 47l25 153H38z" fill="url(#hoodie)"/>
+          <path d="M104 226c12 19 24 28 39 28s31-10 43-30l14 25c-12 30-34 46-58 46-26 0-48-17-61-44z" fill="#ffffff1c"/>
+          <path d="M103 340c-28-18-46-38-48-62-2-17 9-30 24-28 17 2 24 28 40 39l30 19-15 31z" fill="url(#skin)"/>
+          <path d="M177 326c21-26 31-52 44-68 9-12 24-9 29 2 8 17-8 43-26 65l-22 28z" fill="url(#skin)"/>
+          <path d="M115 154h52v83c-10 17-38 17-51 0z" fill="url(#skin)"/>
+          <ellipse cx="139" cy="119" rx="66" ry="78" fill="url(#skin)"/>
+          <ellipse cx="74" cy="127" rx="10" ry="17" fill="${person.skin}"/><ellipse cx="204" cy="127" rx="10" ry="17" fill="${person.skin}"/>
+          ${hairShape(person.style, "url(#hair)")}
+          <path d="M99 121c9-7 18-7 27-1" fill="none" stroke="${person.hair}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M154 120c9-6 18-5 26 1" fill="none" stroke="${person.hair}" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="115" cy="137" rx="5" ry="7" fill="#302630"/><ellipse cx="164" cy="137" rx="5" ry="7" fill="#302630"/>
+          <circle cx="117" cy="135" r="1.7" fill="#fff"/><circle cx="166" cy="135" r="1.7" fill="#fff"/>
+          <path d="M139 140l-5 19 8 2" fill="none" stroke="#bd806d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M126 176c9 8 22 9 32-1" fill="none" stroke="#9c535c" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="96" cy="160" rx="11" ry="5" fill="#e98d88" opacity=".32"/><ellipse cx="179" cy="159" rx="11" ry="5" fill="#e98d88" opacity=".32"/>
+          <path d="M130 263l10 14 10-14 10 69-20 17-19-17z" fill="#f3d9d0" opacity=".8"/>
+          <path d="M114 303c13 10 43 12 57 0l11 12c-17 20-60 20-79 0z" fill="${person.accent}"/>
+          <path d="M52 287c-5 20 10 41 36 58l31-31-23-31c-17-11-37-15-44 4z" fill="url(#skin)"/>
+          <path d="M193 298c17-17 29-34 38-43 11-11 24-5 23 7-1 16-18 38-37 59l-31 31-21-23z" fill="url(#skin)"/>
+          <path d="M73 376c28 4 56 10 79 11 27 1 43-8 66-16l10 44H47z" fill="url(#hoodie)"/>
+          <path d="M89 300l-13 20M199 322l18 11" stroke="#ffffff36" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="238" cy="257" r="4" fill="${person.accent}"/>
+        </svg>`;
+        $("scene-description").textContent = `${person.name} · старый телефон, лампа и большая мечта`;
+      }
+
       function renderUpgrades() {
         $("upgrade-list").innerHTML = upgrades.map((item) => {
           const owned = state.owned.includes(item.id);
           const canBuy = state.money >= item.cost && !owned;
           return `<button class="upgrade" type="button" data-upgrade="${item.id}" ${owned || !canBuy ? "disabled" : ""}>
             <span class="upgrade-icon" aria-hidden="true">${item.icon}</span>
-            <span><span class="upgrade-name">${item.name}${owned ? " ✓" : ""}</span><span class="upgrade-description">${owned ? "Уже в деле — ролики стали лучше" : item.description}</span></span>
-            <span class="upgrade-cost">${owned ? "Куплено" : `${fmt(item.cost)} ₽`}</span>
+            <span><span class="upgrade-name">${item.name}${owned ? " ✓" : ""}</span><span class="upgrade-description">${owned ? "Уже в студии" : item.description}</span></span>
+            <span class="upgrade-cost">${owned ? "Готово" : `${fmt(item.cost)} ₽`}</span>
           </button>`;
         }).join("");
       }
@@ -289,13 +526,15 @@
       function render() {
         moneyNode.textContent = `${fmt(state.money)} ₽`;
         $("income").textContent = `+${fmt(rate())} ₽/сек`;
+        $("followers").textContent = fmt(state.followers);
+        $("views").textContent = fmt(state.views);
         $("energy-value").textContent = `${Math.floor(state.energy)} / ${ENERGY_MAX}`;
         energyFill.style.width = `${state.energy}%`;
         energyBar.setAttribute("aria-valuenow", String(Math.floor(state.energy)));
-        $("energy-hint").textContent = state.energy < 1 ? "Энергия на исходе — отдохни, скоро можно будет продолжить." : "Энергия восстанавливается, пока ты отдыхаешь.";
+        $("energy-hint").textContent = state.energy < 1 ? "Энергия закончилась — отдохни, скоро можно будет продолжить" : "Удерживай съёмку, отпусти — энергия восстановится";
         button.disabled = state.energy < 1;
-        $("followers").textContent = fmt(state.followers);
-        $("views").textContent = fmt(state.views);
+        $("broadcast-status").textContent = holding ? "В ЭФИРЕ" : "КАМЕРА";
+        $("viewer-count").textContent = `${holding ? Math.max(1, Math.floor(state.followers / 80) + 1) : fmt(Math.floor(state.views / 25))} смотрят`;
         $("loan-amount").textContent = `${fmt(state.debt)} ₽`;
         $("repay-button").disabled = state.debt <= 0 || state.money < 100;
         $("repay-button").textContent = state.debt <= 0 ? "Долг возвращён — спасибо!" : `Вернуть ${fmt(Math.min(100, state.debt))} ₽ другу`;
@@ -309,8 +548,14 @@
         $("chapter-pill").textContent = chapter.label;
         $("story-title").textContent = chapter.title;
         $("story-text").textContent = chapter.text;
-        $("avatar").textContent = chapter.avatar;
-        renderUpgrades();
+        $("story-avatar").textContent = chapter.avatar;
+        $("scene-title").textContent = chapter.scene;
+        $("upgrade-list").querySelectorAll("[data-upgrade]").forEach((node) => {
+          const item = upgrades.find((upgrade) => upgrade.id === node.dataset.upgrade);
+          if (!item) return;
+          const owned = state.owned.includes(item.id);
+          node.disabled = owned || state.money < item.cost;
+        });
       }
 
       function showToast(message) {
@@ -318,30 +563,56 @@
         toast.textContent = message;
         toast.classList.add("visible");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
+        toastTimer = setTimeout(() => toast.classList.remove("visible"), 2300);
+      }
+
+      function popCoin() {
+        const now = performance.now();
+        if (now - lastPop < 400) return;
+        lastPop = now;
+        const pop = document.createElement("span");
+        pop.className = "coin-pop";
+        pop.textContent = `+${fmt(rate() / 2)} ₽`;
+        pop.style.top = `${42 + Math.random() * 12}%`;
+        pop.style.left = `${44 + Math.random() * 12}%`;
+        $("coin-layer").append(pop);
+        setTimeout(() => pop.remove(), 1000);
       }
 
       function startHolding(event) {
         if (state.energy < 1 || holding) return;
         event.preventDefault();
         holding = true;
+        studio.classList.add("live");
         button.classList.add("is-holding");
+        popCoin();
       }
 
       function stopHolding() {
         holding = false;
+        studio.classList.remove("live");
         button.classList.remove("is-holding");
+        $("broadcast-status").textContent = "КАМЕРА";
+        $("viewer-count").textContent = `${fmt(Math.floor(state.views / 25))} смотрят`;
+      }
+
+      function checkChapter() {
+        const next = state.chapter + 1;
+        if (chapters[next] && state.followers >= chapters[next].at) {
+          state.chapter = next;
+          showToast(chapters[next].title);
+        }
       }
 
       function tick(now) {
         const elapsed = Math.min((now - lastTick) / 1000, 0.25);
         lastTick = now;
         if (holding && state.energy > 0) {
-          const spent = Math.min(state.energy, ENERGY_DRAIN_PER_SECOND * elapsed);
-          state.energy -= spent;
+          state.energy = Math.max(0, state.energy - ENERGY_DRAIN_PER_SECOND * elapsed);
           state.money += rate() * elapsed;
           state.views += 3 * elapsed;
           state.followers += rate() * elapsed * 0.2;
+          popCoin();
           if (state.energy <= 0.05) {
             state.energy = 0;
             stopHolding();
@@ -357,26 +628,16 @@
         requestAnimationFrame(tick);
       }
 
-      function checkChapter() {
-        const next = state.chapter + 1;
-        if (chapters[next] && state.followers >= chapters[next].at) {
-          state.chapter = next;
-          showToast(chapters[next].title);
-        }
-      }
-
       button.addEventListener("pointerdown", startHolding);
       button.addEventListener("pointerup", stopHolding);
       button.addEventListener("pointercancel", stopHolding);
-      button.addEventListener("lostpointercapture", stopHolding);
       button.addEventListener("contextmenu", (event) => event.preventDefault());
       button.addEventListener("keydown", (event) => {
-        if ((event.code === "Space" || event.code === "Enter") && !event.repeat) {
+        if ((event.code === "Space" || event.code === "Enter") && !event.repeat && state.energy > 0) {
           event.preventDefault();
-          if (state.energy > 0) {
-            holding = true;
-            button.classList.add("is-holding");
-          }
+          holding = true;
+          studio.classList.add("live");
+          button.classList.add("is-holding");
         }
       });
       button.addEventListener("keyup", (event) => {
@@ -396,7 +657,8 @@
         if (!item || state.owned.includes(item.id) || state.money < item.cost) return;
         state.money -= item.cost;
         state.owned.push(item.id);
-        showToast(`${item.name} куплена! Доход вырос.`);
+        showToast(`${item.name} появилась в студии! Доход вырос.`);
+        renderUpgrades();
         render();
         saveState();
       });
@@ -411,6 +673,15 @@
         saveState();
       });
 
+      $("change-look").addEventListener("click", () => {
+        const previous = state.character;
+        state.character = (previous + 1 + Math.floor(Math.random() * (characters.length - 1))) % characters.length;
+        renderCharacter();
+        saveState();
+      });
+
+      renderCharacter();
+      renderUpgrades();
       render();
       requestAnimationFrame(tick);
       window.addEventListener("beforeunload", saveState);
