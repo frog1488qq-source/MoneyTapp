@@ -19,13 +19,13 @@
 
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    body { min-width: 320px; min-height: 100vh; min-height: 100dvh; margin: 0; background: #11151d; }
+    body { width: 100%; min-width: 320px; min-height: 100vh; min-height: 100dvh; margin: 0; overflow-x: hidden; background: #11151d; }
     button { font: inherit; }
     button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .game {
-      position: relative; display: flex; flex-direction: column; width: min(100%, 480px); height: 100vh; height: 100dvh;
-      min-height: 580px; margin: 0 auto; overflow: hidden; background: #56b5d2;
-      box-shadow: 0 0 80px #0007;
+      position: relative; display: flex; flex-direction: column; width: 100%; max-width: none; height: 100vh; height: 100dvh;
+      min-height: 580px; margin: 0; overflow: hidden; background: #56b5d2;
+      box-shadow: none;
     }
 
     .hud { z-index: 4; flex: 0 0 auto; padding: max(9px, env(safe-area-inset-top)) 12px 9px; background: #f3f0e9; color: var(--ink); box-shadow: 0 3px 0 #11172530; }
@@ -43,7 +43,7 @@
     .world { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #58b6d2; }
     .world-art { position: absolute; inset: 0; width: 100%; height: 100%; }
     .world-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #1835470c 55%, #1a251c1c); }
-    .player { position: absolute; z-index: 2; bottom: 8%; left: 11%; width: clamp(110px, 31vw, 150px); height: 59%; filter: drop-shadow(4px 7px 4px #20252c55); pointer-events: none; }
+    .player { position: absolute; z-index: 2; bottom: 8%; left: 11%; width: clamp(150px, 38vw, 210px); height: 59%; filter: drop-shadow(4px 7px 4px #20252c55); pointer-events: none; }
     .player-svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .world-title { position: absolute; z-index: 3; top: 12px; left: 12px; padding: 7px 10px; border: 2px solid #27313a; border-radius: 10px; background: #f4f0e4eF; color: #26323a; font-size: 10px; font-weight: 900; box-shadow: 0 3px 0 #2228; }
     .profile-button { position: absolute; z-index: 3; top: 12px; right: 12px; display: grid; width: 39px; height: 39px; place-items: center; border: 2px solid #26323a; border-radius: 12px; background: #f3f0e9; color: #26323a; cursor: pointer; box-shadow: 0 3px 0 #2228; }
@@ -110,15 +110,6 @@
     @keyframes coin-up { 0% { opacity: 0; transform: translateY(9px) scale(.8); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-52px) scale(1.1); } }
     @keyframes bill-float { 0% { opacity: 0; transform: translateY(25px) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-135px) rotate(20deg); } }
     @keyframes filming { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-5px) rotate(1deg); } }
-    @media (min-width: 600px) {
-      body { display: grid; place-items: center; padding: 18px; }
-      .game { height: min(900px, calc(100dvh - 36px)); min-height: 580px; border: 5px solid #29313a; border-radius: 24px; }
-      .loading-screen { display: grid; place-items: center; }
-      .loading-screen > * { width: min(480px, 100%); left: 50%; transform: translateX(-50%); }
-      .splash-logo { border-radius: 20px; }
-      .splash-logo.fading { transform: translateX(-50%) scale(.94); }
-      .loading-world { border-radius: 20px; }
-    }
     @media (max-width: 360px) {
       .hud { padding-right: 8px; padding-left: 8px; }
       .hud-row { grid-template-columns: minmax(0, 1fr) minmax(80px, .72fr) minmax(72px, .65fr); gap: 5px; }
@@ -291,7 +282,7 @@
         { name: "Саша", skin: "#f0c8a5", hair: "#b97943", hoodie: "#617daa", accent: "#d6a05e", style: 4 },
         { name: "Рома", skin: "#aa7059", hair: "#252229", hoodie: "#bd7181", accent: "#e4bd8e", style: 5 }
       ];
-      const initialState = { money: 0, energy: ENERGY_MAX, followers: 0, views: 0, debt: 500, owned: [], chapter: 0, character: Math.floor(Math.random() * characters.length) };
+      const initialState = { money: 0, energy: ENERGY_MAX, followers: 0, views: 0, debt: 500, owned: [], chapter: 0, character: 0 };
       let state = loadState();
       let holding = false;
       let gameReady = false;
@@ -318,11 +309,11 @@
             debt: Math.max(0, Number(saved.debt) || 0),
             owned: Array.isArray(saved.owned) ? saved.owned.filter((id) => upgrades.some((item) => item.id === id)) : [],
             chapter: Math.min(chapters.length - 1, Math.max(0, Number(saved.chapter) || 0)),
-            character: Number.isInteger(saved.character) && characters[saved.character] ? saved.character : Math.floor(Math.random() * characters.length)
+            character: Number.isInteger(saved.character) && characters[saved.character] ? saved.character : 0
           };
         } catch (error) {
           console.warn("Не удалось загрузить сохранение:", error);
-          return { ...initialState, owned: [] };
+          return { ...initialState, owned: [], character: 0 };
         }
       }
 
@@ -351,12 +342,12 @@
 
       function characterArt(person, prefix) {
         const hairStyles = [
-          `<path d="M49 126c-8-58 17-95 62-96 48-1 67 34 57 93l-14 19-8-55c-27 13-57 15-88 8l2 40z" fill="${person.hair}"/>`,
-          `<path d="M47 125c-8-55 18-92 64-94 49-2 68 33 58 91l-17 17c3-30-2-49-11-63-22 15-48 18-85 21l4 38z" fill="${person.hair}"/>`,
-          `<path d="M48 126c-8-61 17-97 64-97 48 0 68 36 57 96l-15 16c1-32-6-53-20-68-20 19-45 26-86 23l3 39z" fill="${person.hair}"/>`,
-          `<path d="M47 125c-8-56 17-94 64-95 49-2 70 35 58 94l-16 18-8-55c-23 17-53 20-95 17z" fill="${person.hair}"/>`,
-          `<path d="M48 125c-8-60 16-97 63-97 47 0 68 35 58 94l-14 16c0-34-7-55-22-70-21 19-46 24-83 22l1 39z" fill="${person.hair}"/>`,
-          `<path d="M47 125c-8-57 18-94 64-95 48-1 68 35 58 94l-16 17-9-53c-23 14-52 19-94 15z" fill="${person.hair}"/>`
+          `<path d="M48 128c-6-54 16-94 63-96 50-2 76 34 62 95l-18 13 2-44c-26-8-57-10-91 1l-2 43z" fill="${person.hair}"/><path d="M67 67c23-39 74-48 111-19-31-5-65 2-111 19z" fill="${person.hair}"/>`,
+          `<path d="M48 128c-7-55 16-94 64-95 49-1 74 34 61 94l-18 14 1-43c-29-7-61-7-91 2l-1 42z" fill="${person.hair}"/><path d="M66 68c25-37 70-46 108-20-33-7-67 1-108 20z" fill="${person.hair}"/>`,
+          `<path d="M48 128c-7-56 17-94 64-95 49-1 73 35 61 94l-18 15 1-45c-29-7-59-7-91 3l-1 43z" fill="${person.hair}"/><path d="M64 69c26-38 73-46 110-21-34-6-67 2-110 21z" fill="${person.hair}"/>`,
+          `<path d="M48 128c-7-55 17-94 64-95 49-1 73 34 61 94l-17 15 1-44c-29-8-60-8-92 3l-1 42z" fill="${person.hair}"/><path d="M65 68c25-38 73-46 109-21-34-6-67 2-109 21z" fill="${person.hair}"/>`,
+          `<path d="M48 128c-7-55 16-94 64-95 49-1 73 34 61 94l-18 15 1-44c-29-8-60-8-92 3l-1 42z" fill="${person.hair}"/><path d="M64 68c26-38 73-46 110-20-34-7-67 1-110 20z" fill="${person.hair}"/>`,
+          `<path d="M48 128c-7-55 16-94 64-95 49-1 73 34 61 94l-18 15 1-44c-29-8-60-8-92 3l-1 42z" fill="${person.hair}"/><path d="M64 68c26-38 73-46 110-20-34-7-67 1-110 20z" fill="${person.hair}"/>`
         ];
         return `<svg class="player-svg" viewBox="0 0 220 560" role="img" aria-label="${person.name}, начинающий блогер" xmlns="http://www.w3.org/2000/svg">
           <defs>
