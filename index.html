@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111522">
+  <title>С нуля — история блогера</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #111522;
+      color: #f7f7fb;
+      font-synthesis: none;
+      font-optical-sizing: auto;
+      --muted: #9da3b7;
+      --panel: #1b2030;
+      --line: #2b3144;
+      --lime: #c8f36a;
+      --violet: #9c8cff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(114, 94, 210, .22), transparent 55%),
+        #111522;
+    }
+    button { font: inherit; }
+    .app { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 28px 0 42px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px;
+      background: var(--lime); color: #182017; font-size: 22px;
+    }
+    .brand-title { margin: 0; font-size: 16px; letter-spacing: -.02em; }
+    .brand-subtitle { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .chapter-pill { border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; color: #d7d9e4; font-size: 12px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr); gap: 18px; align-items: start; }
+    .panel { border: 1px solid var(--line); border-radius: 22px; background: rgba(27, 32, 48, .92); }
+    .main-panel { padding: clamp(20px, 4vw, 34px); overflow: hidden; }
+    .money-label, .eyebrow { color: var(--muted); font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+    .money-row { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+    .money { margin: 7px 0 0; font-size: clamp(38px, 8vw, 62px); line-height: 1; letter-spacing: -.07em; font-weight: 800; }
+    .income-chip { padding: 8px 11px; border: 1px solid rgba(200, 243, 106, .25); border-radius: 12px; color: var(--lime); font-size: 12px; white-space: nowrap; }
+    .story-card {
+      display: flex; gap: 15px; align-items: center; margin: 25px 0 22px; padding: 16px;
+      border: 1px solid #343952; border-radius: 17px;
+      background: linear-gradient(110deg, rgba(156, 140, 255, .13), rgba(156, 140, 255, .035));
+    }
+    .avatar { display: grid; place-items: center; flex: 0 0 56px; width: 56px; height: 56px; border-radius: 17px; background: #383151; font-size: 31px; }
+    .story-card h2 { margin: 0 0 5px; font-size: 15px; }
+    .story-card p { margin: 0; color: #b7bbca; font-size: 13px; line-height: 1.5; }
+    .energy-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+    .energy-heading span:first-child { font-size: 13px; font-weight: 650; }
+    .energy-value { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .energy-track { height: 9px; overflow: hidden; border-radius: 99px; background: #30364a; }
+    .energy-fill { width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9b8cff, #c8a9ff); transition: width .12s linear; }
+    .energy-hint { min-height: 17px; margin: 8px 0 15px; color: var(--muted); font-size: 11px; }
+    .hold-button {
+      position: relative; display: grid; place-items: center; width: 100%; min-height: 128px; padding: 18px;
+      overflow: hidden; border: 1px solid rgba(200, 243, 106, .8); border-radius: 19px;
+      background: linear-gradient(135deg, #c8f36a, #a9de4d); color: #1b2511;
+      cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+      transition: transform .12s, filter .12s, opacity .12s;
+    }
+    .hold-button:hover { filter: brightness(1.05); }
+    .hold-button:active, .hold-button.is-holding { transform: scale(.985); filter: brightness(.92); }
+    .hold-button:disabled { cursor: not-allowed; opacity: .48; filter: grayscale(.5); }
+    .hold-button strong { display: block; font-size: 20px; letter-spacing: -.03em; }
+    .hold-button small { display: block; margin-top: 5px; color: #3b4c29; font-size: 12px; }
+    .tap-icon { margin-bottom: 4px; font-size: 25px; }
+    .below-button { display: flex; justify-content: space-between; gap: 12px; margin-top: 13px; color: var(--muted); font-size: 11px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+    .stat { padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: #171c29; }
+    .stat span { display: block; color: var(--muted); font-size: 11px; }
+    .stat strong { display: block; margin-top: 5px; font-size: 17px; font-variant-numeric: tabular-nums; }
+    .side-panel { overflow: hidden; }
+    .section-heading { display: flex; justify-content: space-between; align-items: center; padding: 20px 20px 14px; }
+    .section-heading h2 { margin: 0; font-size: 15px; }
+    .section-heading span { color: var(--muted); font-size: 11px; }
+    .upgrade-list { display: grid; gap: 9px; padding: 0 14px 14px; }
+    .upgrade {
+      display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 11px;
+      width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 15px;
+      background: #171c29; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .upgrade:hover:not(:disabled) { border-color: #676084; background: #1d2232; }
+    .upgrade:disabled { cursor: not-allowed; opacity: .48; }
+    .upgrade-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #29263a; font-size: 21px; }
+    .upgrade-name { display: block; font-size: 12px; font-weight: 700; }
+    .upgrade-description { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.35; }
+    .upgrade-cost { color: var(--lime); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .loan-card { margin: 0 14px 14px; padding: 15px; border-radius: 16px; background: #242132; }
+    .loan-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .loan-top strong { font-size: 13px; }
+    .loan-amount { color: #ffbf78; font-size: 12px; font-weight: 700; }
+    .loan-card p { margin: 7px 0 12px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .repay-button { width: 100%; padding: 10px; border: 1px solid #504456; border-radius: 11px; background: #332b3b; color: #f1d8ff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .repay-button:disabled { opacity: .45; cursor: not-allowed; }
+    .progress-card { margin: 0 14px 14px; padding: 15px; border: 1px solid var(--line); border-radius: 16px; }
+    .progress-top { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; }
+    .progress-top span:last-child { color: var(--muted); }
+    .progress-track { height: 6px; margin-top: 10px; border-radius: 99px; background: #30364a; overflow: hidden; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--violet); transition: width .2s; }
+    .toast { position: fixed; right: 18px; bottom: 18px; max-width: min(360px, calc(100vw - 36px)); padding: 13px 16px; border: 1px solid #4d5267; border-radius: 14px; background: #252a3b; color: #f7f7fb; font-size: 13px; box-shadow: 0 12px 40px #0006; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    footer { margin-top: 18px; color: #747b91; font-size: 10px; text-align: center; }
+    @media (max-width: 720px) {
+      .app { width: min(100% - 22px, 520px); padding-top: 16px; }
+      header { margin-bottom: 15px; }
+      .layout { grid-template-columns: 1fr; gap: 13px; }
+      .main-panel { padding: 20px; }
+      .hold-button { min-height: 112px; }
+      .chapter-pill { font-size: 10px; padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">↗</div>
+        <div>
+          <h1 class="brand-title">С нуля</h1>
+          <p class="brand-subtitle">маленький блог, большая мечта</p>
+        </div>
+      </div>
+      <div class="chapter-pill" id="chapter-pill">Глава 1 · Первый ролик</div>
+    </header>
+
+    <div class="layout">
+      <section class="panel main-panel" aria-label="Заработок и энергия">
+        <div class="money-row">
+          <div>
+            <div class="money-label">На счету</div>
+            <div class="money" id="money">0 ₽</div>
+          </div>
+          <div class="income-chip" id="income">+10 ₽/сек</div>
+        </div>
+
+        <div class="story-card">
+          <div class="avatar" id="avatar" aria-hidden="true">📱</div>
+          <div>
+            <h2 id="story-title">Начинаем с телефона</h2>
+            <p id="story-text">Денег почти нет, зато есть идея. Друг одолжил на первый ролик — теперь пора доказать, что всё было не зря.</p>
+          </div>
+        </div>
+
+        <div class="energy-heading">
+          <span>⚡ Энергия</span>
+          <span class="energy-value" id="energy-value">100 / 100</span>
+        </div>
+        <div class="energy-track" role="progressbar" aria-label="Энергия" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="energy-fill" id="energy-fill"></div>
+        </div>
+        <p class="energy-hint" id="energy-hint">Энергия восстанавливается, пока ты отдыхаешь.</p>
+
+        <button class="hold-button" id="earn-button" type="button" aria-label="Удерживай, чтобы зарабатывать">
+          <span>
+            <span class="tap-icon" aria-hidden="true">✦</span>
+            <strong>Зажми и снимай!</strong>
+            <small>Удерживай кнопку — деньги будут капать</small>
+          </span>
+        </button>
+        <div class="below-button">
+          <span>Не отпускай, пока есть энергия</span>
+          <span>Энергия: −10/сек · восстановление: +6/сек</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span>Подписчики</span><strong id="followers">0</strong></div>
+          <div class="stat"><span>Просмотры</span><strong id="views">0</strong></div>
+        </div>
+      </section>
+
+      <aside class="panel side-panel" aria-label="Развитие блога">
+        <div class="section-heading">
+          <h2>Прокачка блога</h2>
+          <span>помогает зарабатывать</span>
+        </div>
+        <div class="upgrade-list" id="upgrade-list"></div>
+
+        <section class="loan-card">
+          <div class="loan-top">
+            <strong>🤝 Долг другу</strong>
+            <span class="loan-amount" id="loan-amount">500 ₽</span>
+          </div>
+          <p id="loan-text">Друг поверил в тебя и дал денег на старт. Верни долг, когда раскрутишься.</p>
+          <button class="repay-button" id="repay-button" type="button">Вернуть 100 ₽ другу</button>
+        </section>
+
+        <section class="progress-card">
+          <div class="progress-top">
+            <strong id="goal-title">Цель: первые 100 подписчиков</strong>
+            <span id="goal-count">0 / 100</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </section>
+      </aside>
+    </div>
+    <footer>Прогресс сохраняется автоматически на этом устройстве</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const ENERGY_MAX = 100;
+      const ENERGY_DRAIN_PER_SECOND = 10;
+      const ENERGY_REGEN_PER_SECOND = 6;
+      const SAVE_KEY = "snulya-blogger-save-v1";
+      const upgrades = [
+        { id: "ring", name: "Кольцевая лампа", icon: "💡", description: "+5 ₽ за секунду съёмки", cost: 80, rate: 5, followers: 8 },
+        { id: "mic", name: "Петличный микрофон", icon: "🎙️", description: "+18 ₽ за секунду съёмки", cost: 450, rate: 18, followers: 30 },
+        { id: "camera", name: "Камера получше", icon: "📷", description: "+60 ₽ за секунду съёмки", cost: 1600, rate: 60, followers: 100 },
+        { id: "editor", name: "Монтажёр", icon: "✂️", description: "+180 ₽ за секунду съёмки", cost: 6000, rate: 180, followers: 350 }
+      ];
+      const chapters = [
+        { at: 0, title: "Начинаем с телефона", text: "Денег почти нет, зато есть идея. Друг одолжил на первый ролик — теперь пора доказать, что всё было не зря.", avatar: "📱", label: "Глава 1 · Первый ролик" },
+        { at: 100, title: "Первый отклик!", text: "Кто-то досмотрел ролик до конца и подписался. Мелочь? Для тебя — целая причина не сдаваться.", avatar: "✨", label: "Глава 2 · Первые зрители" },
+        { at: 1000, title: "Уже похоже на блог", text: "Просмотры растут, друзья делятся видео. Теперь можно снимать чаще и возвращать долг.", avatar: "🎬", label: "Глава 3 · Своя аудитория" },
+        { at: 10000, title: "Тебя узнают", text: "Блог стал настоящей работой. Но впереди ещё куча идей и новые вершины.", avatar: "🌟", label: "Глава 4 · На подъёме" }
+      ];
+      const initialState = {
+        money: 0, energy: ENERGY_MAX, followers: 0, views: 0, debt: 500,
+        owned: [], chapter: 0
+      };
+      let state = loadState();
+      let holding = false;
+      let lastTick = performance.now();
+      let saveTimer = 0;
+      let toastTimer = 0;
+
+      const $ = (id) => document.getElementById(id);
+      const moneyNode = $("money");
+      const energyFill = $("energy-fill");
+      const energyBar = energyFill.parentElement;
+      const button = $("earn-button");
+      const fmt = (n) => Math.floor(n).toLocaleString("ru-RU");
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+          if (!saved || typeof saved !== "object") return { ...initialState };
+          return {
+            ...initialState,
+            money: Math.max(0, Number(saved.money) || 0),
+            energy: Math.min(ENERGY_MAX, Math.max(0, Number(saved.energy) || 0)),
+            followers: Math.max(0, Number(saved.followers) || 0),
+            views: Math.max(0, Number(saved.views) || 0),
+            debt: Math.max(0, Number(saved.debt) || 0),
+            owned: Array.isArray(saved.owned) ? saved.owned.filter((id) => upgrades.some((item) => item.id === id)) : [],
+            chapter: Math.min(chapters.length - 1, Math.max(0, Number(saved.chapter) || 0))
+          };
+        } catch (error) {
+          console.warn("Не удалось загрузить сохранение:", error);
+          return { ...initialState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        } catch (error) {
+          console.warn("Не удалось сохранить прогресс:", error);
+        }
+      }
+
+      function rate() {
+        return 10 + upgrades.reduce((sum, item) => sum + (state.owned.includes(item.id) ? item.rate : 0), 0);
+      }
+
+      function renderUpgrades() {
+        $("upgrade-list").innerHTML = upgrades.map((item) => {
+          const owned = state.owned.includes(item.id);
+          const canBuy = state.money >= item.cost && !owned;
+          return `<button class="upgrade" type="button" data-upgrade="${item.id}" ${owned || !canBuy ? "disabled" : ""}>
+            <span class="upgrade-icon" aria-hidden="true">${item.icon}</span>
+            <span><span class="upgrade-name">${item.name}${owned ? " ✓" : ""}</span><span class="upgrade-description">${owned ? "Уже в деле — ролики стали лучше" : item.description}</span></span>
+            <span class="upgrade-cost">${owned ? "Куплено" : `${fmt(item.cost)} ₽`}</span>
+          </button>`;
+        }).join("");
+      }
+
+      function render() {
+        moneyNode.textContent = `${fmt(state.money)} ₽`;
+        $("income").textContent = `+${fmt(rate())} ₽/сек`;
+        $("energy-value").textContent = `${Math.floor(state.energy)} / ${ENERGY_MAX}`;
+        energyFill.style.width = `${state.energy}%`;
+        energyBar.setAttribute("aria-valuenow", String(Math.floor(state.energy)));
+        $("energy-hint").textContent = state.energy < 1 ? "Энергия на исходе — отдохни, скоро можно будет продолжить." : "Энергия восстанавливается, пока ты отдыхаешь.";
+        button.disabled = state.energy < 1;
+        $("followers").textContent = fmt(state.followers);
+        $("views").textContent = fmt(state.views);
+        $("loan-amount").textContent = `${fmt(state.debt)} ₽`;
+        $("repay-button").disabled = state.debt <= 0 || state.money < 100;
+        $("repay-button").textContent = state.debt <= 0 ? "Долг возвращён — спасибо!" : `Вернуть ${fmt(Math.min(100, state.debt))} ₽ другу`;
+
+        const nextGoal = state.followers < 100 ? 100 : state.followers < 1000 ? 1000 : 10000;
+        $("goal-title").textContent = state.followers < 100 ? "Цель: первые 100 подписчиков" : `Цель: ${fmt(nextGoal)} подписчиков`;
+        $("goal-count").textContent = `${fmt(state.followers)} / ${fmt(nextGoal)}`;
+        $("progress-fill").style.width = `${Math.min(100, state.followers / nextGoal * 100)}%`;
+
+        const chapter = chapters[state.chapter];
+        $("chapter-pill").textContent = chapter.label;
+        $("story-title").textContent = chapter.title;
+        $("story-text").textContent = chapter.text;
+        $("avatar").textContent = chapter.avatar;
+        renderUpgrades();
+      }
+
+      function showToast(message) {
+        const toast = $("toast");
+        toast.textContent = message;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
+      }
+
+      function startHolding(event) {
+        if (state.energy < 1 || holding) return;
+        event.preventDefault();
+        holding = true;
+        button.classList.add("is-holding");
+      }
+
+      function stopHolding() {
+        holding = false;
+        button.classList.remove("is-holding");
+      }
+
+      function tick(now) {
+        const elapsed = Math.min((now - lastTick) / 1000, 0.25);
+        lastTick = now;
+        if (holding && state.energy > 0) {
+          const spent = Math.min(state.energy, ENERGY_DRAIN_PER_SECOND * elapsed);
+          state.energy -= spent;
+          state.money += rate() * elapsed;
+          state.views += 3 * elapsed;
+          state.followers += rate() * elapsed * 0.2;
+          if (state.energy <= 0.05) {
+            state.energy = 0;
+            stopHolding();
+          }
+          checkChapter();
+          render();
+          saveTimer += elapsed;
+          if (saveTimer >= 2) { saveState(); saveTimer = 0; }
+        } else if (state.energy < ENERGY_MAX) {
+          state.energy = Math.min(ENERGY_MAX, state.energy + ENERGY_REGEN_PER_SECOND * elapsed);
+          render();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function checkChapter() {
+        const next = state.chapter + 1;
+        if (chapters[next] && state.followers >= chapters[next].at) {
+          state.chapter = next;
+          showToast(chapters[next].title);
+        }
+      }
+
+      button.addEventListener("pointerdown", startHolding);
+      button.addEventListener("pointerup", stopHolding);
+      button.addEventListener("pointercancel", stopHolding);
+      button.addEventListener("lostpointercapture", stopHolding);
+      button.addEventListener("contextmenu", (event) => event.preventDefault());
+      button.addEventListener("keydown", (event) => {
+        if ((event.code === "Space" || event.code === "Enter") && !event.repeat) {
+          event.preventDefault();
+          if (state.energy > 0) {
+            holding = true;
+            button.classList.add("is-holding");
+          }
+        }
+      });
+      button.addEventListener("keyup", (event) => {
+        if (event.code === "Space" || event.code === "Enter") stopHolding();
+      });
+      window.addEventListener("pointerup", stopHolding);
+      window.addEventListener("keyup", (event) => {
+        if (event.code === "Space" || event.code === "Enter") stopHolding();
+      });
+      window.addEventListener("blur", stopHolding);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) stopHolding(); });
+
+      $("upgrade-list").addEventListener("click", (event) => {
+        const target = event.target.closest("[data-upgrade]");
+        if (!target) return;
+        const item = upgrades.find((upgrade) => upgrade.id === target.dataset.upgrade);
+        if (!item || state.owned.includes(item.id) || state.money < item.cost) return;
+        state.money -= item.cost;
+        state.owned.push(item.id);
+        showToast(`${item.name} куплена! Доход вырос.`);
+        render();
+        saveState();
+      });
+
+      $("repay-button").addEventListener("click", () => {
+        if (state.debt <= 0 || state.money < 100) return;
+        const payment = Math.min(100, state.debt);
+        state.money -= payment;
+        state.debt -= payment;
+        showToast(state.debt === 0 ? "Ты вернул весь долг — друг гордится тобой!" : `Другу возвращено ${fmt(payment)} ₽`);
+        render();
+        saveState();
+      });
+
+      render();
+      requestAnimationFrame(tick);
+      window.addEventListener("beforeunload", saveState);
+    })();
+  </script>
+</body>
+</html>
