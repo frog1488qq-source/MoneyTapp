@@ -1,0 +1,31 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.mayatra.snonulya"
+    compileSdk 35
+
+    sourceSets {
+        main.assets.srcDir(layout.buildDirectory.dir("generated/gameAssets"))
+    }
+
+    defaultConfig {
+        applicationId "com.mayatra.snonulya"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+}
+
+tasks.register("copyGameAssets", Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include "index.html", "mayatra-mark.svg"
+    }
+    into(layout.buildDirectory.dir("generated/gameAssets"))
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("copyGameAssets")
+}
